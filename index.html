@@ -3,890 +3,588 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>proof. — Eating disorder recovery, built on evidence</title>
-<meta name="description" content="proof. is a free app for eating disorder recovery. Built on ERP, cognitive defusion, and interoceptive awareness. Used alongside treatment, never instead of it.">
+<title>proof. | Support for eating disorder recovery between appointments</title>
+<meta name="description" content="proof. is an app for the time between appointments in eating disorder recovery. It supports you before, during and after meals, and keeps tracking to a minimum. Free for patients. Coming to iPhone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:      #F7F4EE;
-  --dark:    #1A2E38;
-  --terra:   #3A7A9A;
-  --sage:    #7AB8C8;
-  --warm:    #F0E8D0;
-  --sand:    #E8D5A8;
-  --muted:   #6A9AAA;
-  --border:  #D0E4EC;
-  --card:    #FFFFFF;
+  --bg:    #F9F8F4;  /* app background */
+  --mist:  #EEF0EB;  /* app header */
+  --dark:  #21252D;  /* app dark card */
+  --slate: #5D6678;  /* logo */
+  --green: #587360;  /* "It didn't happen" */
+  --sage:  #7F9984;  /* wave line, logo dot */
+  --tint:  #DDE4DC;
+  --leaf:  #C8D1C8;
+  --line:  #E4E4DE;
+  --soft:  #545B66;  /* body text on light backgrounds */
+  --side:   clamp(22px, 5vw, 72px);
 }
 
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; font-size: 18px; line-height: 1.55; background: var(--bg); color: var(--dark); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: var(--side); padding-right: var(--side); }
 
-/* grain */
-body::after { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"); opacity: 1; }
 
-/* ── NAV ─────────────────────────────────────────────────────── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 10000;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 52px;
-  background: rgba(247,244,238,0.97);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(208,228,236,0.4);
-}
-.nav-logo { font-family: 'Playfair Display', serif; font-size: 24px; letter-spacing: -0.5px; color: var(--dark); text-decoration: none; }
-.nav-logo span { color: var(--terra); }
-.nav-links { display: flex; align-items: center; gap: 28px; }
-.nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; letter-spacing: 0.1px; }
-.nav-links a:hover { color: var(--dark); }
-.nav-clinician {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(58,122,154,0.09); border: 1px solid rgba(58,122,154,0.22);
-  border-radius: 100px; padding: 5px 14px 5px 10px;
-  font-size: 12px; color: var(--terra); cursor: pointer;
-  transition: background 0.2s; font-weight: 500;
-  text-decoration: none;
-}
-.nav-clinician:hover { background: rgba(58,122,154,0.16); }
-.nav-clinician-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terra); }
-.nav-menu-header { display: none; }
-.nav-cta { background: var(--dark); color: #fff !important; padding: 9px 22px; border-radius: 100px; font-weight: 500 !important; transition: background 0.2s !important; }
-.nav-cta:hover { background: var(--terra) !important; }
+h1, h2, .serif { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(44px, 5.6vw, 78px); line-height: 1.06; }
+h2 { font-size: clamp(34px, 4.7vw, 62px); line-height: 1.1; }
+h3 { font-size: 23px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+p { text-wrap: pretty; }
+.soft { color: var(--soft); }
+.lede { font-size: 20px; max-width: 34em; margin-top: 22px; }
 
-/* ── HERO ────────────────────────────────────────────────────── */
-.hero {
-  min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
-  align-items: center; gap: 48px;
-  padding: 100px 52px 60px; position: relative; overflow: hidden;
-}
-.hero-bg { position: absolute; right: 40px; bottom: 40px; top: auto; transform: none; font-family: 'Playfair Display', serif; font-size: clamp(160px, 22vw, 300px); color: rgba(122,184,200,0.12); letter-spacing: -12px; line-height: 1; pointer-events: none; user-select: none; white-space: nowrap; font-style: italic; }
+.btn { display: inline-block; background: var(--dark); color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 16px 26px; border: 0; border-radius: 100px; text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
+.btn:hover { background: #363C47; }
+.btn:active { transform: scale(.97); }
+.btn.sand { background: var(--leaf); color: var(--dark); }
+.btn.sand:hover { background: #fff; }
+.textlink { background: none; border: 0; padding: 0; font: inherit; color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+.textlink:hover { text-decoration-thickness: 2px; }
 
-.hero-left { z-index: 1; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(58,122,154,0.08); border: 1px solid rgba(58,122,154,0.18); border-radius: 100px; padding: 5px 14px; font-size: 11px; color: var(--terra); letter-spacing: 1.8px; text-transform: uppercase; font-weight: 600; margin-bottom: 28px; opacity: 0; animation: up 0.8s ease 0.1s forwards; }
-.eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--terra); }
+.logo { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px; color: var(--slate); text-decoration: none; line-height: 1; }
+.logo span { color: var(--sage); }
 
-h1.hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(44px, 5.5vw, 74px); line-height: 1.07; letter-spacing: -2px; color: var(--dark); margin-bottom: 26px; opacity: 0; animation: up 0.8s ease 0.2s forwards; }
-h1.hero-h1 em { font-style: italic; color: var(--terra); }
+/* ── NAV ── */
+.bar { position: fixed; z-index: 100; top: 16px; left: 16px; right: 16px; max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 9px 9px 9px 24px; border-radius: 100px; background: rgba(255,255,255,0.82); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 8px 30px rgba(33,37,45,0.12); }
+.bar nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 500; }
+.bar nav a:not(.btn) { text-decoration: none; }
+.bar nav a:not(.btn):hover { color: var(--green); }
+.bar .btn { padding: 10px 20px; font-size: 16px; }
 
-.hero-body { font-family: 'Lora', serif; font-size: 17px; line-height: 1.78; color: #4A6A78; max-width: 460px; margin-bottom: 38px; opacity: 0; animation: up 0.8s ease 0.32s forwards; }
+/* ── HERO: the phone rises out of the water ── */
+.top { position: relative; overflow: hidden; background: var(--mist); }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 40px; min-height: min(100vh, 860px); padding-top: 124px; }
+.hero-text { align-self: center; padding-bottom: 190px; position: relative; z-index: 4; }
+.hero-text .lead { font-size: 21px; line-height: 1.5; max-width: 28em; margin: 28px 0 34px; }
+.hero-text .status { margin-top: 20px; font-size: 16px; max-width: 30em; }
+.phone-crop { align-self: end; justify-self: center; position: relative; z-index: 2; height: 700px; }
+.w { position: absolute; left: 0; bottom: -1px; width: 200%; display: block; animation: drift 26s linear infinite; }
+.w.a { height: 230px; z-index: 1; animation-duration: 38s; animation-direction: reverse; }
+.w.b { height: 165px; z-index: 1; animation-duration: 30s; }
+.w.c { height: 110px; z-index: 3; filter: drop-shadow(0 -5px 12px rgba(33,37,45,.16)); }
+.w path { vector-effect: non-scaling-stroke; }
+@keyframes drift { to { transform: translateX(-50%); } }
 
-.hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; opacity: 0; animation: up 0.8s ease 0.44s forwards; justify-content: center; }
-.btn-primary { display: inline-flex; align-items: center; gap: 9px; background: var(--dark); color: #fff; padding: 14px 28px; border-radius: 14px; font-size: 14px; font-weight: 600; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 24px rgba(26,46,56,0.18); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,46,56,0.24); }
-.hero-note { margin-top: 20px; font-size: 12px; color: var(--muted); font-style: italic; opacity: 0; animation: up 0.8s ease 0.54s forwards; }
+.phone { width: 330px; height: 716px; padding: 11px; border-radius: 58px; background: #15171B; transform: rotate(3deg); box-shadow: 0 40px 70px rgba(33,37,45,.34); font-size: 13px; line-height: 1.4; }
+.screen { position: relative; height: 100%; border-radius: 47px; overflow: hidden; background: var(--bg); padding: 0 18px; }
+.screen .sea { position: absolute; left: 0; top: 0; width: 100%; height: 190px; }
+.screen > *:not(.sea) { position: relative; }
+.st { display: flex; justify-content: space-between; align-items: center; height: 50px; padding: 6px 12px 0; font-weight: 600; font-size: 14px; }
+.st i { width: 88px; height: 26px; border-radius: 26px; background: #15171B; }
+.st svg { width: 26px; height: 13px; }
+.lg { display: flex; justify-content: space-between; align-items: center; }
+.lg .logo { font-size: 23px; }
+.gear { width: 32px; height: 32px; border-radius: 11px; background: #E4E7E1; display: grid; place-items: center; }
+.screen svg.i { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hi { font-size: 25px; line-height: 1.2; margin: 14px 0 30px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 15px 16px; margin-top: 10px; }
+.card.k { background: var(--dark); color: #fff; border: 0; border-radius: 22px; padding: 16px; }
+.k .tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .1em; padding: 4px 9px; border-radius: 20px; background: rgba(255,255,255,.12); }
+.k .big { font-size: 22px; line-height: 1.2; margin: 9px 0 4px; }
+.k p { color: #C3C7C2; }
+.k b { display: block; margin-top: 13px; background: var(--bg); color: var(--dark); border-radius: 40px; text-align: center; padding: 10px; font-weight: 600; font-size: 14px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.duo .card, .card.row { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14px; }
+.fear .tag2 { color: #6B8571; font-weight: 600; font-size: 10.500px; letter-spacing: .1em; }
+.fear .q { font-style: italic; font-size: 17px; line-height: 1.3; margin: 5px 0; }
+.fear .res { color: var(--green); font-weight: 600; font-size: 14px; }
+.fear .d { color: #6C727D; font-size: 12px; margin-top: 3px; }
 
-/* phone */
-.phone-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
-.phone-glow { position: absolute; width: 220px; height: 220px; background: radial-gradient(circle, rgba(122,184,200,0.2) 0%, transparent 70%); bottom: -40px; left: 50%; transform: translateX(-50%); pointer-events: none; }
-.phone-shell {
-  width: 244px; height: 574px;
-  background: linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 40%, #080808 100%);
-  border-radius: 54px;
-  padding: 10px;
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,0.08),
-    0 0 0 2px rgba(0,0,0,0.6),
-    inset 0 0 0 1px rgba(255,255,255,0.04),
-    0 40px 100px rgba(0,0,0,0.5),
-    0 8px 24px rgba(0,0,0,0.3);
-  position: relative;
-}
-/* physical buttons */
-.phone-btn-vol-up { position: absolute; left: -3px; top: 100px; width: 3px; height: 28px; background: linear-gradient(90deg, #080808, #141414); border-radius: 2px 0 0 2px; box-shadow: -1px 0 2px rgba(0,0,0,0.6); }
-.phone-btn-vol-down { position: absolute; left: -3px; top: 138px; width: 3px; height: 28px; background: linear-gradient(90deg, #080808, #141414); border-radius: 2px 0 0 2px; box-shadow: -1px 0 2px rgba(0,0,0,0.6); }
-.phone-btn-power { position: absolute; right: -3px; top: 118px; width: 3px; height: 44px; background: linear-gradient(270deg, #080808, #141414); border-radius: 0 2px 2px 0; box-shadow: 1px 0 2px rgba(0,0,0,0.6); }
-.phone-inner {
-  width: 100%; height: 100%;
-  background: #050505;
-  border-radius: 46px;
-  overflow: hidden;
-  position: relative;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
-}
-.phone-screen { width: 100%; height: 100%; background: var(--dark); border-radius: 40px; overflow: hidden; display: flex; flex-direction: column; }
+section { position: relative; }
 
-/* status bar */
-.ps-status { display: flex; align-items: center; justify-content: space-between; padding: 8px 20px 0; background: var(--dark); margin-top: -1px; }
-.ps-time { font-size: 11px; font-weight: 600; color: #fff; letter-spacing: -0.3px; }
-.ps-icons { display: flex; align-items: center; gap: 5px; }
+/* ── TEST A FEAR ── */
+.meal { padding: 72px 0 120px; }
+.curve { margin-top: 52px; background: var(--dark); color: #fff; border-radius: 36px; overflow: hidden; }
+.stage { position: relative; }
+.plot { position: relative; height: clamp(230px, 32vw, 400px); }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 9px rgba(200,209,200,.25), 0 0 44px 12px rgba(200,209,200,.35); }
+.test { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(400px, calc(100% - 28px)); background: #fff; color: var(--dark); border-radius: 26px; padding: 24px 28px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.test h3 { font-size: 16px; letter-spacing: 0; color: var(--green); }
+.test .q { font-style: italic; font-size: 27px; line-height: 1.25; margin: 6px 0 8px; }
+.test .ans { font-weight: 600; font-size: 19px; color: #6C727D; transition: color .3s; }
+.test .ans.done { color: var(--green); }
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px 14px; background: #3B4B45; }
+.phase { text-align: left; font: inherit; color: #D8DFDA; background: transparent; border: 0; border-radius: 24px; padding: 24px 26px 28px; cursor: pointer; transition: background .3s, color .3s; }
+.phase strong { display: block; font-size: 25px; font-weight: 600; letter-spacing: -0.02em; color: #fff; margin-bottom: 6px; }
+.phase:hover { background: rgba(255,255,255,.07); }
+.phase[aria-pressed="true"] { background: var(--leaf); color: #3C443F; }
+.phase[aria-pressed="true"] strong { color: var(--dark); }
+.phase:focus-visible { outline-color: #fff; outline-offset: -4px; }
 
-/* dynamic island */
-.ps-island { width: 94px; height: 28px; background: #0d1519; border-radius: 22px; margin: 4px auto 0; position: relative; z-index: 2; }
+/* ── LESS TRACKING ── */
+.less { background: var(--leaf); border-radius: 48px; padding: 104px 0; }
+.less-head { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: end; }
+.less-head p { font-size: 19px; }
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-top: 56px; }
+.tile { border-radius: 28px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-height: 340px; overflow: hidden; }
+.tile p { margin-top: 8px; }
+.t1 { grid-column: span 7; background: #fff; }
+.t2 { grid-column: span 5; background: var(--dark); color: #fff; }
+.t2 p { color: #C9CFCB; }
+.t3 { grid-column: span 5; background: #E3E8E2; }
+.t4 { grid-column: span 7; background: #E3E8E2; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips span { border-radius: 100px; padding: 12px 22px; font-size: 19px; font-weight: 500; background: #EEF0EB; }
+.chips .on { background: var(--green); color: #fff; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: rgba(255,255,255,.09); border-radius: 18px; padding: 18px 20px; }
+.switch small { display: block; font-size: 15px; color: #C9CFCB; }
+.switch i { flex: none; width: 58px; height: 34px; border-radius: 34px; background: #59606B; position: relative; }
+.switch i::after { content: ''; position: absolute; width: 26px; height: 26px; border-radius: 50%; left: 4px; top: 4px; background: #fff; }
+.ghost { width: 100%; height: 130px; display: block; }
+.days { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.days span { height: 36px; border-radius: 9px; border: 2px dashed #A9B8AB; }
 
-/* header */
-.ps-header { background: var(--dark); padding: 10px 16px 14px; display: flex; align-items: center; justify-content: space-between; }
-.ps-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: #fff; line-height: 1; }
-.ps-logo span { color: var(--sage); }
-.ps-greeting { font-size: 9px; color: rgba(122,184,200,0.5); margin-top: 2px; }
-.ps-settings-btn { width: 26px; height: 26px; border-radius: 8px; background: rgba(122,184,200,0.08); display: flex; align-items: center; justify-content: center; }
+/* ── IN THE APP: the app's own tiles, larger ── */
+.inside { padding: 128px 0; }
+.apps { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-top: 52px; }
+.app { border-radius: 28px; padding: 28px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
+.app p { margin-top: 7px; }
+.app .ic { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: rgba(26,46,56,.09); }
+.app .ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.on-dark .ic { background: rgba(255,255,255,.15); }
+.s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; }
+.c-sand { background: #C8D1C8; } .c-dark { background: var(--dark); color: #fff; } .c-teal { background: #587360; color: #fff; } .c-blue { background: var(--tint); } .c-white { background: #fff; }
 
-/* wave banner */
-.ps-wave-banner { background: var(--dark); margin-top: -1px; }
+/* ── THERAPIES ── */
+.from { padding: 0 0 128px; }
+.split { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+.from details { border-radius: 22px; background: #fff; margin-bottom: 10px; }
+.from summary { list-style: none; cursor: pointer; padding: 22px 26px; font-weight: 600; font-size: 20px; letter-spacing: -0.015em; display: flex; justify-content: space-between; gap: 20px; border-radius: 22px; }
+.from summary::-webkit-details-marker { display: none; }
+.from summary::after { content: '+'; font-size: 28px; line-height: 1; font-weight: 400; color: var(--green); transition: transform .2s; }
+.from details[open] summary::after { transform: rotate(45deg); }
+.from summary:focus-visible { outline: 3px solid var(--green); }
+.from details p { padding: 0 26px 26px; color: var(--soft); }
+.from .disclaimer { margin-top: 26px; font-size: 16px; color: var(--soft); }
 
-/* body */
-.ps-body { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 7px; overflow: hidden; background: var(--bg); }
-.ps-card { background: #fff; border-radius: 14px; padding: 10px 12px; border: 1px solid var(--border); }
-.ps-card-primary { border-color: rgba(58,122,154,0.2); }
-.ps-card-sand { background: #F5EDD6; border-color: #C4A870; }
-.ps-card-pill { display: inline-block; background: var(--warm); border-radius: 20px; padding: 2px 8px; font-size: 7px; font-weight: 700; color: var(--terra); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 5px; }
-.ps-card-title { font-size: 11px; font-weight: 600; color: var(--dark); margin-bottom: 2px; }
-.ps-card-sub { font-size: 8.5px; color: var(--muted); line-height: 1.4; margin-bottom: 8px; }
-.ps-cta-btn { background: var(--terra); color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 9px; font-weight: 600; display: inline-block; }
-.ps-wave-label { font-size: 7.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+/* ── CLINICIANS ── */
+.clin { background: var(--tint); border-radius: 48px 48px 0 0; padding: 104px 0 210px; }
+.clin-text { font-size: 20px; margin-bottom: 30px; }
 
-/* tab bar */
-.ps-tabs { background: #fff; border-top: 1px solid var(--border); padding: 8px 4px 2px; display: flex; }
-.ps-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.ps-tab span { font-size: 7px; color: rgba(106,154,170,0.5); }
-.ps-tab-active span { color: var(--terra); font-weight: 600; }
-.ps-home-bar { height: 18px; background: #fff; display: flex; align-items: center; justify-content: center; }
-.ps-home-bar::after { content: ''; width: 90px; height: 4px; background: var(--dark); border-radius: 3px; opacity: 0.15; }
+/* ── END ── */
+.end { background: var(--dark); color: #fff; padding: 72px 0 96px; }
+.end .w { bottom: auto; top: -119px; height: 120px; }
+.end .w.b { top: -169px; height: 170px; }
+.end-clip { position: absolute; left: 0; right: 0; top: -200px; height: 201px; overflow: hidden; }
+.end-clip .w { top: auto; bottom: -1px; }
+.end-clip .w.b { top: auto; }
+.end h2 { font-size: clamp(42px, 6.6vw, 92px); }
+.end p { color: #C9CFCB; font-size: 20px; max-width: 34em; margin: 24px 0 34px; }
+.end a:focus-visible, footer a:focus-visible { outline-color: var(--sage); }
+.end .help { margin: 64px 0 0; font-size: 17px; max-width: none; background: rgba(255,255,255,.07); border-radius: 22px; padding: 22px 26px; }
+footer { background: var(--dark); color: #AEB6B1; font-size: 15px; padding-bottom: 44px; }
+footer .wrap > div { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+footer nav a { text-decoration: none; }
+footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* redesigned phone home screen */
-.ps-hero-wave { margin: 0 10px 8px; height: 68px; border-radius: 18px; overflow: hidden; background: var(--dark); position: relative; }
-.ps-tile { flex: 1; border-radius: 12px; padding: 10px; }
-.ps-tile-blue { background: #E6EFF3; }
-.ps-tile-sand { background: #EFD9A0; }
-.ps-tile-icon { width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
-.ps-tile-title { font-size: 9.5px; font-weight: 700; margin-bottom: 2px; line-height: 1.2; }
-.ps-tile-sub { font-size: 7.5px; line-height: 1.3; }
-.ps-row-card { display: flex; align-items: center; gap: 9px; border-radius: 13px; padding: 9px 11px; margin-bottom: 6px; }
-.ps-row-dark { background: var(--dark); }
-.ps-row-teal { background: var(--terra); }
-.ps-row-light { background: #EFE9DC; border: 1px solid #DCD2B8; }
-.ps-row-icon { width: 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(255,255,255,0.14); }
-.ps-row-light .ps-row-icon { background: rgba(58,122,154,0.12); }
-.ps-row-title { font-size: 10px; font-weight: 700; color: #fff; }
-.ps-row-sub { font-size: 7.5px; color: rgba(255,255,255,0.55); }
-.ps-row-title-dark { font-size: 10px; font-weight: 700; color: var(--dark); }
-.ps-row-sub-dark { font-size: 7.5px; color: var(--muted); }
-.ps-chevron { margin-left: auto; color: var(--muted); }
-.ps-tabbar { display: flex; justify-content: space-around; align-items: center; background: var(--dark); padding: 7px 0; }
-.ps-tabbar-item { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
-.ps-tabbar-item.active { background: var(--terra); }
-/* ── STRIP ───────────────────────────────────────────────────── */
-.strip { background: var(--dark); padding: 26px 52px; display: flex; align-items: center; justify-content: center; gap: 52px; flex-wrap: wrap; }
-.strip-item { display: flex; align-items: center; gap: 9px; font-size: 12px; color: rgba(200,223,232,0.5); }
-.strip-item svg { color: var(--sage); width: 15px; height: 15px; flex-shrink: 0; }
-.strip-div { width: 1px; height: 18px; background: rgba(122,184,200,0.14); }
+/* ── CLINICIAN MODAL ── */
+.modal-overlay { position: fixed; inset: 0; z-index: 500; background: rgba(33,37,45,0.62); display: none; padding: 24px; overflow-y: auto; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 28px; padding: 34px; width: 100%; max-width: 440px; position: relative; margin: auto; font-size: 16px; }
+.modal h2 { font-size: 26px; padding-right: 40px; }
+.modal-close { position: absolute; top: 24px; right: 24px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--bg); color: var(--dark); font-size: 17px; cursor: pointer; }
+.modal-subtitle { color: var(--soft); margin: 10px 0 22px; }
+.modal-form { display: flex; flex-direction: column; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 15px; font-weight: 600; }
+.form-input { border: 1px solid #9AA39D; border-radius: 12px; padding: 11px 12px; font: inherit; color: var(--dark); background: #fff; width: 100%; }
+.form-status { font-size: 15px; min-height: 22px; }
+.form-footer { font-size: 15px; color: var(--soft); }
 
-/* ── SECTIONS ────────────────────────────────────────────────── */
-section { padding: 96px 52px; }
-#how { padding-bottom: 80px; }
-.sec-eyebrow { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 12px; }
-.sec-h2 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -1.5px; line-height: 1.08; color: var(--dark); margin-bottom: 16px; }
-.sec-h2 em { font-style: italic; color: var(--terra); }
-.sec-body { font-family: 'Lora', serif; font-size: 16px; color: #5A7880; line-height: 1.8; max-width: 520px; }
-
-/* how it works */
-.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
-.how-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; position: relative; overflow: hidden; transition: transform 0.22s, box-shadow 0.22s; }
-.how-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--sage), var(--terra)); opacity: 0; transition: opacity 0.2s; }
-.how-card:hover { transform: translateY(-4px); box-shadow: 0 12px 44px rgba(26,46,56,0.09); }
-.how-card:hover::before { opacity: 1; }
-.how-num { font-family: 'Playfair Display', serif; font-size: 52px; color: rgba(122,184,200,0.18); font-style: italic; line-height: 1; margin-bottom: 14px; }
-.how-title { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 9px; }
-.how-body { font-size: 13px; color: var(--muted); line-height: 1.72; }
-
-/* approach */
-.approach { background: var(--dark); position: relative; overflow: hidden; padding-top: 32px; padding-bottom: 32px; margin-top: 32px; }
-.approach::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(122,184,200,0.07) 0%, transparent 70%); pointer-events: none; }
-.approach .sec-h2 { color: #F7F4EE; }
-.approach .sec-body { color: rgba(200,223,232,0.5); }
-.approach .sec-eyebrow { color: var(--sage); }
-.sci-grid { display: grid; grid-template-columns: 3fr 1fr; gap: 48px; margin-top: 56px; align-items: start; }
-.sci-pill { background: rgba(122,184,200,0.09); border: 1px solid rgba(122,184,200,0.18); border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
-.sci-pill-label { font-size: 9px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--sage); margin-bottom: 6px; }
-.sci-pill-text { font-size: 14px; color: rgba(247,244,238,0.8); line-height: 1.6; }
-.sci-quote { background: rgba(122,184,200,0.06); border-left: 2px solid var(--sage); padding: 24px 28px; border-radius: 0 14px 14px 0; }
-.sci-quote blockquote { font-family: 'Lora', serif; font-style: italic; font-size: 18px; color: rgba(247,244,238,0.8); line-height: 1.65; margin-bottom: 12px; }
-.sci-quote cite { font-size: 11px; color: rgba(122,184,200,0.45); font-style: normal; }
-.sci-disclaimer { margin-top: 20px; padding: 16px 18px; background: rgba(196,112,96,0.07); border: 1px solid rgba(196,112,96,0.14); border-radius: 12px; }
-.sci-disclaimer-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(232,137,106,0.6); margin-bottom: 6px; }
-.sci-disclaimer-text { font-size: 12px; color: rgba(200,223,232,0.4); line-height: 1.6; }
-
-/* testimonial */
-.testimonial { background: var(--warm); text-align: center; }
-.testimonial-inner { max-width: 680px; margin: 0 auto; }
-.quote-mark { font-family: 'Playfair Display', serif; font-size: 80px; color: rgba(122,184,200,0.2); line-height: 0.6; display: block; margin-bottom: 20px; }
-.testimonial blockquote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(20px, 2.8vw, 32px); line-height: 1.42; color: var(--dark); letter-spacing: -0.5px; margin-bottom: 24px; }
-.testimonial blockquote em { color: var(--terra); font-style: normal; }
-.testimonial cite { font-size: 13px; color: var(--muted); font-style: normal; }
-
-/* free */
-.free { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; max-width: 620px; margin: 0 auto; }
-.free-list { margin-top: 48px; }
-.free-item { display: flex; align-items: flex-start; gap: 18px; padding: 28px 0; border-bottom: 1px solid var(--border); }
-.free-item:last-child { border-bottom: none; }
-.free-check { width: 28px; height: 28px; border-radius: 8px; background: rgba(58,122,154,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-.free-check svg { width: 14px; height: 14px; color: var(--terra); }
-.free-item-title { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
-.free-item-sub { font-size: 13px; color: var(--muted); line-height: 1.7; }
-.cost-card { background: var(--dark); border-radius: 24px; padding: 36px; text-align: center; }
-.cost-amount { font-family: 'Playfair Display', serif; font-size: 80px; color: #fff; line-height: 1; margin-bottom: 6px; }
-.cost-label { font-size: 14px; color: rgba(200,223,232,0.45); margin-bottom: 28px; }
-.cost-divider { height: 1px; background: rgba(122,184,200,0.1); margin-bottom: 22px; }
-.cost-note { font-family: 'Lora', serif; font-style: italic; font-size: 15px; color: rgba(200,223,232,0.6); line-height: 1.65; margin-bottom: 28px; }
-.btn-light { display: inline-flex; align-items: center; gap: 9px; background: #F7F4EE; color: var(--dark); padding: 14px 28px; border-radius: 14px; font-size: 14px; font-weight: 600; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.15); width: 100%; justify-content: center; }
-.btn-light:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
-
-/* cta */
-.cta-section { background: var(--dark); text-align: center; position: relative; overflow: hidden; }
-.cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(122,184,200,0.1) 0%, transparent 60%); pointer-events: none; }
-.cta-section .sec-h2 { color: #F7F4EE; }
-.cta-section .sec-body { color: rgba(200,223,232,0.5); margin: 0 auto 40px; text-align: center; }
-.cta-section .sec-eyebrow { color: var(--sage); margin-bottom: 18px; }
-.cta-buttons { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
-.btn-outline { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid rgba(122,184,200,0.28); color: rgba(200,223,232,0.7); padding: 13px 26px; border-radius: 14px; font-size: 14px; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
-.btn-outline:hover { border-color: var(--sage); color: var(--sage); }
-.cta-note { margin-top: 22px; font-size: 11px; color: rgba(122,184,200,0.3); font-style: italic; }
-
-/* footer */
-footer { background: #111E26; padding: 44px 52px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-.footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: rgba(200,223,232,0.3); }
-.footer-logo span { color: rgba(122,184,200,0.3); }
-.footer-links { display: flex; gap: 24px; }
-.footer-links a { font-size: 12px; color: rgba(122,184,200,0.25); text-decoration: none; transition: color 0.2s; }
-.footer-links a:hover { color: rgba(122,184,200,0.55); }
-.footer-copy { font-size: 11px; color: rgba(122,184,200,0.18); }
-
-/* ── CLINICIAN MODAL ─────────────────────────────────────────── */
-.modal-overlay { position: fixed; inset: 0; z-index: 500; background: rgba(18,30,38,0.6); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-.modal-overlay.open { opacity: 1; pointer-events: all; }
-.modal { background: #fff; border-radius: 24px; padding: 40px; width: 100%; max-width: 420px; box-shadow: 0 28px 80px rgba(18,30,38,0.22); position: relative; transform: translateY(16px); transition: transform 0.25s; }
-.modal-overlay.open .modal { transform: translateY(0); }
-.modal-close { position: absolute; top: 18px; right: 20px; width: 30px; height: 30px; border-radius: 50%; border: none; background: rgba(200,223,232,0.3); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--muted); transition: background 0.2s; }
-.modal-close:hover { background: rgba(200,223,232,0.6); }
-.modal-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--dark); margin-bottom: 3px; }
-.modal-logo span { color: var(--terra); }
-.modal-subtitle { font-size: 12px; color: var(--muted); margin-bottom: 28px; line-height: 1.5; }
-.modal-tabs { display: flex; background: rgba(208,228,236,0.3); border-radius: 10px; padding: 3px; margin-bottom: 24px; }
-.modal-tab { flex: 1; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; text-align: center; border: none; background: none; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
-.modal-tab.active { background: #fff; color: var(--dark); box-shadow: 0 1px 4px rgba(26,46,56,0.08); }
-.modal-form { display: flex; flex-direction: column; gap: 14px; }
-.form-group { display: flex; flex-direction: column; gap: 5px; }
-.form-label { font-size: 11px; font-weight: 600; color: var(--dark); letter-spacing: 0.3px; }
-.form-input { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--dark); font-family: 'DM Sans', sans-serif; background: var(--bg); transition: border-color 0.2s; outline: none; }
-.form-input:focus { border-color: var(--terra); }
-.form-input::placeholder { color: rgba(106,154,170,0.5); }
-.form-btn { background: var(--terra); color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 14px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background 0.2s; margin-top: 2px; }
-.form-btn:hover { background: #2d6685; }
-.form-divider { display: flex; align-items: center; gap: 10px; }
-.form-divider-line { flex: 1; height: 1px; background: var(--border); }
-.form-divider-text { font-size: 11px; color: var(--muted); }
-.form-footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 4px; }
-.form-footer a { color: var(--terra); text-decoration: none; }
-.form-select { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--dark); font-family: 'DM Sans', sans-serif; background: var(--bg); outline: none; appearance: none; }
-
-/* scroll reveal */
-@keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.no-js .reveal { opacity: 1; transform: none; }
-/* responsive */
 @media (max-width: 900px) {
-  nav { padding: 16px 24px; }
-  .nav-links { display: none !important; visibility: hidden; }
-  .nav-links.open { display: flex !important; visibility: visible; flex-direction: column; align-items: stretch; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 10000; padding: 0; gap: 0; justify-content: flex-start; overflow-y: auto; }
-  .nav-menu-header { display: none; }
-  .nav-links.open .nav-menu-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 24px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 2; min-height: 70px; }
-  .nav-menu-header-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--dark); }
-  .nav-menu-header-logo span { color: var(--terra); }
-  .nav-close { width: 36px; height: 36px; border-radius: 50%; background: rgba(208,228,236,0.4); border: none; font-size: 18px; color: var(--dark); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .nav-links.open a { font-size: 22px; color: var(--dark); padding: 20px 24px; border-bottom: 1px solid var(--border); font-family: 'Playfair Display', serif; display: block; width: 100%; }
-  .nav-links.open .mobile-clinician-link { display: block !important; }
-  .nav-links.open .nav-clinician-wrap { display: none !important; }
-  .nav-links.open a:last-child { border-bottom: none; }
-  .nav-links.open a { font-size: 22px; color: var(--dark); padding: 18px 0; border-bottom: 1px solid var(--border); font-family: 'Playfair Display', serif; }
-  .nav-links.open a:last-child { border-bottom: none; }
- .hamburger { display: none !important; }
-  .hamburger span { width: 22px; height: 2px; background: var(--dark); border-radius: 2px; transition: all 0.2s; display: block; }
-  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-  .nav-clinician-dropdown { display: none; }
+  body { font-size: 17px; }
+  .bar nav a:not(.keep) { display: none; }
+  .bar { padding: 8px 24px; min-height: 56px; }
+  .hero { grid-template-columns: 1fr; gap: 0; padding-top: 124px; min-height: 0; }
+  .hero-text { padding-bottom: 44px; }
+  .hero-text .lead, .lede, .end p { font-size: 18px; }
+  .phone-crop { height: 520px; }
+  .w.c { height: 80px; } .w.b { height: 120px; } .w.a { height: 160px; }
+  .meal { padding: 48px 0 80px; }
+  .curve { border-radius: 28px; }
+  .plot { height: 330px; } .plot svg { height: 60%; } .plot { background: linear-gradient(#0000 60%, #3B4B45 60%); }
+  .test .q { font-size: 23px; }
+  .phases, .less-head, .split { grid-template-columns: minmax(0, 1fr); }
+  .phase { padding: 18px 20px 20px; }
+  .less-head, .split { gap: 24px; }
+  .less { padding: 72px 0; border-radius: 32px; }
+  .tile, .app { grid-column: 1 / -1; min-height: 0; padding: 26px; }
+  .days { grid-template-columns: repeat(7, 1fr); }
+  .inside { padding: 80px 0; } .from { padding-bottom: 80px; }
+  .clin { padding: 72px 0 180px; border-radius: 32px 32px 0 0; }
 }
-@media (min-width: 901px) {
-  .hamburger { display: none; }
-}
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; padding: 140px 24px 60px; text-align: center; }
-  .hero-right { display: none; }
-  .hero-body { margin: 0 auto 38px; }
-  .how-grid { grid-template-columns: 1fr; }
-  .sci-grid { grid-template-columns: 1fr; }
-  .free { grid-template-columns: 1fr; gap: 40px; }
-  section { padding: 64px 24px; }
-  .strip { gap: 20px; padding: 22px 24px; }
-  .strip-div { display: none; }
-  footer { flex-direction: column; padding: 32px 24px; gap: 14px; }
-  .approach-pills-grid { grid-template-columns: 1fr !important; }
-  .how-grid-bottom { grid-template-columns: 1fr !important; max-width: 100% !important; }
-  .fit-grid { grid-template-columns: 1fr; gap: 32px; }
-  .summary-grid { grid-template-columns: 1fr; gap: 32px; }
-  .disc-grid { grid-template-columns: 1fr; gap: 16px; }
-  .features-grid { grid-template-columns: 1fr; }
-  .steps-grid { grid-template-columns: 1fr; }
-  .step { border-right: none; border-bottom: 1px solid var(--border); }
-  .step:last-child { border-bottom: none; }
-  .nav-clinician-wrap { display: none; }
-  .mobile-clinician-link { display: block !important; }
-    .nav-cta { padding: 7px 16px; font-size: 12px; }
-}
-  /* ── CLINICIAN DROPDOWN ──────────────────────────────────────── */
-.nav-clinician-wrap { position: static; display: inline-flex; align-items: center; }
-.nav-clinician-wrap::after {
-  content: ''; position: absolute;
-  top: 100%; left: 0; right: 0; height: 12px;
-}
-.nav-clinician-dropdown {
-position: fixed; top: 64px; right: 180px; left: auto;
-  transform: none; min-width: 200px;
-  background: #fff; border: 1px solid var(--border);
-  border-radius: 14px; padding: 6px;
-  box-shadow: 0 8px 32px rgba(26,46,56,0.12);
-  min-width: 180px; z-index: 200;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.18s, transform 0.18s;
-}
-.nav-clinician-wrap:hover .nav-clinician-dropdown {
-  opacity: 1; pointer-events: all;
-  transform: none;
-}
-@media (max-width: 900px) {
-  .nav-clinician-dropdown { display: none; }
-  .nav-clinician-wrap:hover .nav-clinician-dropdown { display: none; }
-}
-.nav-clinician-dropdown a {
-  display: flex; align-items: center; gap: 9px;
-  padding: 10px 14px; border-radius: 9px;
-  font-size: 13px; color: var(--dark);
-  text-decoration: none; font-weight: 500;
-  transition: background 0.15s;
-}
-.nav-clinician-dropdown a:hover { background: var(--bg); color: var(--terra); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .w { animation: none; } * { transition: none !important; } }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">proof<span>.</span></a>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </div>
-<div class="nav-links" id="navLinks">
-    <div class="nav-menu-header">
-      <div class="nav-menu-header-logo">proof<span>.</span></div>
-      <button class="nav-close" onclick="toggleMenu()">✕</button>
-    </div>
-    <a href="#how">How it works</a>
-    <a href="#approach">The approach</a>
-    <a href="#free">Always free</a>
-    <a href="#" onclick="openModal(); return false;" class="mobile-clinician-link" style="display:none;">Clinician Portal</a>
-    <a href="/clinicianguide.html" class="mobile-clinician-link" style="display:none;">Clinician Guide</a>
-    <div class="nav-clinician-wrap">
-      
-      <a href="#" class="nav-clinician" onclick="openModal(); return false;">
-        <div class="nav-clinician-dot"></div>
-        For Clinicians
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left:2px;"><polyline points="6 9 12 15 18 9"/></svg>
-      </a>
-      <div class="nav-clinician-dropdown">
-        <a href="#" onclick="openModal(); return false;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          Clinician Portal
-        </a>
-       <a href="/clinicianguide.html" target="_blank">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Clinician Guide
-        </a>
-      </div>
-    </div>
-    <a href="#" class="nav-cta">Download</a>
-  </div>
-</nav>
+<div class="bar">
+  <a href="/" class="logo">proof<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="#meal">How it works</a>
+    <a href="#tracking">Why less tracking</a>
+    <a href="#clinicians" class="keep">For clinicians</a>
+    <a class="btn" href="mailto:celine@proofrecoveryapp.com?subject=Tell%20me%20when%20proof.%20is%20out">Hear when it's out</a>
+  </nav>
+</div>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <h1 class="hero-h1">Your own past<br>is the <em>proof</em><br>you can do this.</h1>
-    <p class="hero-body">Every meal you log becomes evidence — your own proof that distress rises and, with time, falls. That you survived it before. That you can again.</p>
-    <div class="hero-actions">
-      <a href="#" class="btn-primary">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        Download on iOS
-      </a>
+<div class="top">
+  <svg class="w a" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 -10 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#DDE4DC" stroke="#7F9984" stroke-width="2.5"/></svg>
+  <svg class="w b" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 0 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#C3CDC4" stroke="#8D948F" stroke-width="1.5"/></svg>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Your own past is the proof you can do this.</h1>
+        <p class="lead">An app for the time between appointments in eating disorder recovery. Name what you're afraid a meal will do, find out what really happens, and keep the answer for next time.</p>
+        <a class="btn" href="mailto:celine@proofrecoveryapp.com?subject=Tell%20me%20when%20proof.%20is%20out">Email us to hear when it's out</a>
+        <p class="status">Not available yet. Coming to iPhone, and free for patients. Made to be used alongside treatment, never instead of it.</p>
+      </div>
+      <div class="phone-crop" role="img" aria-label="The proof. home screen. It suggests logging a meal, with Pause and Support buttons, and a card called A fear you tested, which ends with It didn't happen.">
+        <div class="phone" aria-hidden="true"><div class="screen">
+          <svg class="sea" viewBox="0 0 308 190" preserveAspectRatio="none"><rect width="308" height="190" fill="#EEF0EB"/><path d="M0 152 C40 142 75 158 115 153 S190 136 225 143 S280 140 308 138 V190 H0Z" fill="#DDE4DC"/><path d="M0 152 C40 142 75 158 115 153 S190 136 225 143 S280 140 308 138" fill="none" stroke="#7F9984" stroke-width="1.3"/><path d="M0 164 C80 154 200 172 308 156 V190 H0Z" fill="#C8D1C8"/><path d="M0 178 C100 172 200 182 308 175 V190 H0Z" fill="#BAC3BB"/></svg>
+          <div class="st"><span>9:41</span><i></i><svg viewBox="0 0 26 13"><rect x=".6" y=".6" width="21.800" height="11.800" rx="3.500" fill="none" stroke="#21252D" stroke-opacity=".4"/><rect x="2.500" y="2.500" width="14" height="8" rx="2" fill="#21252D"/><rect x="23.600" y="4.500" width="1.800" height="4" rx=".9" fill="#21252D" fill-opacity=".4"/></svg></div>
+          <div class="lg"><div class="logo">proof<span>.</span></div><div class="gear"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div></div>
+          <div class="serif hi">Good evening.</div>
+          <div class="card k"><span class="tag">SUGGESTED</span><div class="serif big">Log a meal</div><p>Name what you expect. See what happens.</p><b>Start meal check-in</b></div>
+          <div class="duo"><div class="card"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.500 12.300l2.400 2.300 4.600-4.800"/></svg>Pause.</div><div class="card"><svg class="i" viewBox="0 0 24 24"><path d="M20.800 4.600a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800L12 21.200l8.800-8.800a5.500 5.500 0 0 0 0-7.800z"/></svg>Support</div></div>
+          <div class="card fear"><div class="tag2">A FEAR YOU TESTED</div><div class="serif q">"This feeling won't pass"</div><div class="res">→&nbsp; It didn't happen</div><div class="d">Breakfast</div></div>
+          <div class="card row"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h14v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12"/></svg>Keep building</div>
+        </div></div>
+      </div>
     </div>
-    <p class="hero-note">Free for patients. Always. Used alongside treatment, never instead of it.</p>
   </div>
-<div class="hero-right">
-    <div class="phone-wrap">
-      <div class="phone-shell">
-        <!-- side buttons -->
-        <div class="phone-btn-vol-up"></div>
-        <div class="phone-btn-vol-down"></div>
-        <div class="phone-btn-power"></div>
-        <div class="phone-inner">
-          <div class="phone-screen">
-           <!-- status bar -->
-            <div class="ps-status" style="background:var(--dark);padding-top:12px;">
-              <span class="ps-time">9:41</span>
-              <div class="ps-icons">
-                <svg width="12" height="9" viewBox="0 0 12 9" fill="rgba(255,255,255,0.7)"><rect x="0" y="3" width="2" height="6" rx="0.5"/><rect x="3" y="2" width="2" height="7" rx="0.5"/><rect x="6" y="1" width="2" height="8" rx="0.5"/><rect x="9" y="0" width="2" height="9" rx="0.5"/></svg>
-                <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M7 2.5C8.8 2.5 10.4 3.2 11.6 4.3L13 2.9C11.4 1.4 9.3 0.5 7 0.5C4.7 0.5 2.6 1.4 1 2.9L2.4 4.3C3.6 3.2 5.2 2.5 7 2.5Z" fill="rgba(255,255,255,0.7)"/><path d="M7 5.5C8 5.5 8.9 5.9 9.6 6.5L11 5.1C9.9 4.1 8.5 3.5 7 3.5C5.5 3.5 4.1 4.1 3 5.1L4.4 6.5C5.1 5.9 6 5.5 7 5.5Z" fill="rgba(255,255,255,0.7)"/><circle cx="7" cy="8.5" r="1.5" fill="rgba(255,255,255,0.7)"/></svg>
-                <div style="display:flex;align-items:center;gap:1px"><div style="width:18px;height:9px;border:1.2px solid rgba(255,255,255,0.5);border-radius:2px;padding:1.5px"><div style="width:70%;height:100%;background:rgba(255,255,255,0.7);border-radius:1px"></div></div><div style="width:2px;height:5px;background:rgba(255,255,255,0.4);border-radius:0 1px 1px 0"></div></div>
-              </div>
-            </div>
-        <!-- dynamic island -->
-            <div class="ps-island" style="margin-top:2px;"></div>
-           <!-- header -->
-            <div class="ps-header">
-              <div>
-                <div class="ps-logo">proof<span>.</span></div>
-                <div class="ps-greeting" style="font-style:italic;">Hi, Celine</div>
-              </div>
-              <div class="ps-settings-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(122,184,200,0.6)" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-              </div>
-            </div>
-            <!-- big hero wave -->
-            <div class="ps-hero-wave">
-              <svg width="100%" height="100%" viewBox="0 0 228 68" preserveAspectRatio="none">
-                <path d="M0,30 C38,18 76,42 114,28 C152,14 190,34 228,24 L228,68 L0,68 Z" fill="rgba(58,122,154,0.35)"/>
-                <path d="M0,38 C48,24 96,46 144,32 C180,22 210,38 228,32 L228,68 L0,68 Z" fill="rgba(122,184,200,0.18)"/>
-              </svg>
-            </div>
-            <!-- body -->
-           <div class="ps-body">
-              <!-- check-in tiles -->
-              <div style="display:flex;gap:6px;margin-bottom:6px;">
-                <div class="ps-tile ps-tile-blue">
-                  <div class="ps-tile-icon" style="background:rgba(58,122,154,0.15);">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#3A7A9A" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  </div>
-                  <div class="ps-tile-title" style="color:#1A2E38;">Meal check-in</div>
-                  <div class="ps-tile-sub" style="color:#5A7880;">Before, during, or after</div>
-                </div>
-                <div class="ps-tile ps-tile-sand">
-                  <div class="ps-tile-icon" style="background:rgba(0,0,0,0.08);">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5A3F10" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                  </div>
-                  <div class="ps-tile-title" style="color:#3A2A10;">Moment check-in</div>
-                  <div class="ps-tile-sub" style="color:#7A5A20;">A quick pause</div>
-                </div>
-              </div>
-              <!-- distress wave card -->
-              <div class="ps-card" style="margin-bottom:6px;">
-                <div class="ps-wave-label">Distress wave · Dinner</div>
-                <svg width="100%" height="36" viewBox="0 0 190 40">
-                  <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7AB8C8" stop-opacity="0.3"/><stop offset="100%" stop-color="#3A7A9A" stop-opacity="0.1"/></linearGradient></defs>
-                 <path d="M10,14 C30,12 50,8 80,10 C105,12 130,32 160,28 L160,40 L10,40 Z" fill="url(#wg)"/>
-                  <path d="M10,14 C30,12 50,8 80,10 C105,12 130,32 160,28" fill="none" stroke="#3A7A9A" stroke-width="1.8" stroke-linecap="round"/>
-                  <circle cx="10" cy="14" r="3" fill="#3A7A9A"/>
-                  <circle cx="80" cy="10" r="3" fill="#3A7A9A"/>
-                  <circle cx="160" cy="28" r="3" fill="#7AB8C8"/>
-                  <text x="10" y="10" font-size="7" fill="#6A9AAA" text-anchor="middle">7.2</text>
-                  <text x="80" y="7" font-size="7" fill="#1A2E38" font-weight="600" text-anchor="middle">8.1</text>
-                  <text x="160" y="23" font-size="7" fill="#6A9AAA" text-anchor="middle">4.1</text>
-                  <text x="10" y="40" font-size="6" fill="#6A9AAA" text-anchor="middle">Before</text>
-                  <text x="80" y="40" font-size="6" fill="#6A9AAA" text-anchor="middle">20 min</text>
-                  <text x="160" y="40" font-size="6" fill="#6A9AAA" text-anchor="middle">60 min</text>
-                </svg>
-                <div style="font-size:8px;color:#3D6B45;font-weight:600;margin-top:4px;">Wave complete</div>
-              </div>
-              <!-- coping skills -->
-              <div class="ps-row-card ps-row-dark">
-                <div class="ps-row-icon">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7AB8C8" stroke-width="2"><path d="M2 12 C4 8 6 16 8 12 C10 8 12 16 14 12 C16 8 18 16 20 12"/></svg>
-                </div>
-                <div>
-                  <div class="ps-row-title">Coping skills</div>
-                  <div class="ps-row-sub">For hard moments</div>
-                </div>
-              </div>
-              <!-- need support -->
-              <div class="ps-row-card ps-row-teal">
-                <div class="ps-row-icon">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                </div>
-                <div>
-                  <div class="ps-row-title">Need support?</div>
-                  <div class="ps-row-sub">Whys &amp; helplines</div>
-                </div>
-              </div>
-              <!-- keep building -->
-              <div class="ps-row-card ps-row-light">
-                <div class="ps-row-icon">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3A7A9A" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
-                </div>
-                <div>
-                  <div class="ps-row-title-dark">Keep building</div>
-                  <div class="ps-row-sub-dark">Journal, recipes, reminders</div>
-                </div>
-                <div class="ps-chevron">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-              </div>
-            </div>
-            <!-- tab bar -->
-            <div class="ps-tabbar">
-              <div class="ps-tabbar-item active"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
-              <div class="ps-tabbar-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
-              <div class="ps-tabbar-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"><path d="M2 12 C4 8 6 16 8 12 C10 8 12 16 14 12 C16 8 18 16 20 12"/></svg></div>
-              <div class="ps-tabbar-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></div>
-            </div>
-          </div>
-        </div>
+  <svg class="w c" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 5 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#F9F8F4"/></svg>
+</div>
+
+<!-- ONE MEAL -->
+<section id="meal" class="meal">
+  <div class="wrap">
+    <h2>Name what you expect. See what happens.</h2>
+    <p class="lede soft">Before a hard meal, fear makes predictions. proof. has you write one down, then come back afterward and compare it with what really happened. Over time you build up answers in your own words. You can start before, during or after.</p>
+    <div class="curve">
+      <div class="stage"><div class="plot" aria-hidden="true">
+        <svg viewBox="0 0 1200 250" preserveAspectRatio="none">
+          <path d="M0,205 C190,200 300,30 545,30 C800,30 880,212 1200,222 V250 H0Z" fill="#3B4B45"/>
+          <path id="curveLine" d="M0,205 C190,200 300,30 545,30 C800,30 880,212 1200,222" fill="none" stroke="#A5BBA9" stroke-width="4" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="dot" id="dot"></div>
+      </div>
+      <div class="test" aria-live="polite">
+        <h3 id="testTitle">A fear you're testing</h3>
+        <p class="serif q">"This feeling won't pass"</p>
+        <p class="ans" id="testAnswer">Still finding out</p>
+      </div></div>
+      <div class="phases">
+        <button class="phase" data-x="200" data-phase="before" aria-pressed="false"><strong>Before</strong>Write down what you're afraid will happen, and how strong the feeling is.</button>
+        <button class="phase" data-x="600" data-phase="during" aria-pressed="true"><strong>During</strong>About twenty minutes in, proof. asks again. This is often the hardest stretch, and coping skills are there if you want one.</button>
+        <button class="phase" data-x="1000" data-phase="after" aria-pressed="false"><strong>After</strong>Say what really happened, and write yourself a kind thought. If part of the fear came true, you got through that too.</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- STRIP -->
-<div class="strip">
-  <div class="strip-item">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-    Exposure & Response Prevention
-  </div>
-  <div class="strip-div"></div>
-  <div class="strip-item">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-    Cognitive defusion
-  </div>
-  <div class="strip-div"></div>
-  <div class="strip-item">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-    Interoceptive awareness
-  </div>
-  <div class="strip-div"></div>
-  <div class="strip-item">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10a8 8 0 00-16 0c0 6 8 10 8 10z"/></svg>
-    Supplement to treatment
-  </div>
-</div>
-
-<!-- HOW IT WORKS -->
-<section id="how">
-  <div class="reveal">
-    <div class="sec-eyebrow">How it works</div>
-    <h2 class="sec-h2">Every meal logged<br>becomes <em>evidence.</em></h2>
-    <p class="sec-body">proof. builds a personal archive of every time distress rose and fell — so patients can see their own survival, in their own words.</p>
-  </div>
-<div class="how-grid" style="margin-top: 32px;">
-    <div class="how-card reveal">
-      <div class="how-title">Log the meal</div>
-      <div class="how-body">Get support before, during, or after a meal — wherever you are in the moment. Check in with your emotions, write a kind thought, and build your evidence one meal at a time.</div>
+<!-- LESS TRACKING -->
+<section id="tracking" class="less">
+  <div class="wrap">
+    <div class="less-head">
+      <h2>Tracking can feed an eating disorder. So we do as little as possible.</h2>
+      <p>Counting, checking and trying to do it perfectly are often part of the illness. A recovery app can easily become one more place to do all three.</p>
     </div>
-    <div class="how-card reveal">
-      <div class="how-title">Watch the wave</div>
-      <div class="how-body">The Distress Wave shows exactly what ERP predicts — anxiety peaks, then falls. Over time, patients collect their own graph of survival.</div>
-    </div>
-    <div class="how-card reveal">
-      <div class="how-title">Cope between sessions</div>
-      <div class="how-body">Five evidence-based tools — grounding, urge surfing, self-compassion, body scan, thought defusion — available in the hardest moments.</div>
-    </div>
-  </div>
- <div class="how-grid how-grid-bottom" style="grid-template-columns: repeat(2, 1fr); max-width: 66%; margin-top: 20px; margin-left: auto; margin-right: auto;">
-    <div class="how-card reveal">
-      <div class="how-title">Check in to your body</div>
-      <div class="how-body">Moment check-ins capture body tension, emotion, and a kind thought — independent of meals. Builds interoceptive awareness over time.</div>
-    </div>
-    <div class="how-card reveal">
-  <div class="how-title">Share with your team</div>
-      <div class="how-body">Generate a therapist summary — every logged meal, distress arc, and reappraisal — ready to share before a session.</div>
-    </div>
-  </div>
-</section>
-
-<section id="approach" class="approach">
-<div class="reveal">
-    <div class="sec-eyebrow">The approach</div>
-    <h2 class="sec-h2">Built on what<br><em>actually works.</em></h2>
-    <p class="sec-body">proof. is built on the mechanisms that actually change eating disorder behaviors — not affirmations, not rules, not numbers.</p>
-  </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px;" class="reveal approach-pills-grid">
-    <div class="sci-pill">
-      <div class="sci-pill-label">Exposure & Response Prevention</div>
-      <div class="sci-pill-text">The gold standard for anxiety-driven restriction. proof. operationalises ERP by logging distress before, during, and after every meal — creating repeated evidence that the feared outcome does not occur.</div>
-    </div>
-    <div class="sci-pill">
-      <div class="sci-pill-label">Cognitive Defusion (ACT)</div>
-      <div class="sci-pill-text">Eating disorder thoughts are treated as objects to observe, not truths to obey. The Thought Defusion tool guides patients through defusion techniques from Acceptance & Commitment Therapy.</div>
-    </div>
-    <div class="sci-pill">
-      <div class="sci-pill-label">Interoceptive Awareness</div>
-      <div class="sci-pill-text">Moment check-ins build the capacity to notice physical sensations, name them accurately, and tolerate them without behavioural response.</div>
-    </div>
-    <div class="sci-pill">
-      <div class="sci-pill-label">How emotion awareness changes behavior</div>
-      <div class="sci-pill-text">Most ED behaviors function as emotion regulation. proof. builds an alternative — naming, logging, and watching the distress wave peak and fall without acting on it.</div>
-    </div>
-  </div>
-  <div class="sci-pill reveal" style="border-color:rgba(196,112,96,0.2);background:rgba(196,112,96,0.06);margin-top:14px;">
-    <div class="sci-pill-label" style="color:rgba(232,137,106,0.8);">Why food content tracking is off by default</div>
-    <div class="sci-pill-text">Food logging can reinforce the hyper-monitoring patterns central to eating disorders. proof. logs meal type only. Food content tracking can only be enabled by a clinician.</div>
-  </div>
-  <div style="border-top:1px solid rgba(122,184,200,0.1);padding-top:20px;margin-top:20px;" class="reveal">
-    <div class="sci-disclaimer-label">Medical disclaimer</div>
-    <div class="sci-disclaimer-text" style="margin-top:6px;">proof. is a supportive tool for use alongside professional treatment. It is not a medical device, does not provide clinical care, and is not a replacement for a licensed provider. All users agree to terms of use on first launch.</div>
-  </div>
-</section>
-
-
-
-<!-- FREE -->
-<section id="free">
-  <div class="free">
-    <div class="reveal">
-   <div class="sec-eyebrow">Always free</div>
-      <h2 class="sec-h2" style="margin-bottom: 16px;">Free for every<br><em>patient.</em></h2>
-     <p class="sec-body">Eating disorders disproportionately affect people who can't access care. proof. will never charge patients.</p>
-      <div class="free-list">
-        <div class="free-item">
-          <div class="free-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div><div class="free-item-title">Unlimited meal logging</div><div class="free-item-sub">Every entry saved to your evidence journal, forever</div></div>
-        </div>
-        <div class="free-item">
-          <div class="free-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div><div class="free-item-title">All 5 coping tools</div><div class="free-item-sub">Grounding, urge surfing, compassion, body scan, defusion</div></div>
-        </div>
-        <div class="free-item">
-          <div class="free-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div><div class="free-item-title">Therapist summaries</div><div class="free-item-sub">PDF export ready to share before your session</div></div>
-        </div>
-        <div class="free-item">
-          <div class="free-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div><div class="free-item-title">Social eating support</div><div class="free-item-sub">Before, during, and after meals with others — when it's hardest</div></div>
-        </div>
+    <div class="bento">
+      <div class="tile t1">
+        <div class="chips" aria-hidden="true"><span>Breakfast</span><span>Lunch</span><span class="on">Dinner</span><span>Snack</span></div>
+        <div><h3>It doesn't ask what you ate</h3><p>proof. records the type of meal and nothing about the food.</p></div>
+      </div>
+      <div class="tile t2">
+        <div class="switch" aria-hidden="true"><div>Food content<small>Off</small></div><i></i></div>
+        <div><h3>Food tracking is off</h3><p>There's no switch for patients to turn it on. If it's ever used, that will be a clinician's decision, as part of treatment.</p></div>
+      </div>
+      <div class="tile t3">
+        <svg class="ghost" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><path d="M4 110 L60 82 L110 96 L165 50 L220 62 L296 14" fill="none" stroke="#A9B8AB" stroke-width="3" stroke-dasharray="7 8" vector-effect="non-scaling-stroke"/></svg>
+        <div><h3>No trend charts</h3><p>We had them and removed them. Recovery isn't a line you have to keep moving in the right direction.</p></div>
+      </div>
+      <div class="tile t4">
+        <div class="days" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div><h3>No calendar of entries</h3><p>A calendar makes a day you didn't open the app look like a day you failed. It wasn't.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-section">
-  <div style="position:relative;z-index:1;">
-   <div class="sec-eyebrow reveal">proof. is waiting for you.</div>
-<h2 class="sec-h2 reveal" style="color:#F7F4EE;text-align:center;">You don't have to<br>do this <em style="color:var(--sage)">alone.</em></h2>
-<div class="cta-buttons reveal" style="margin-top: 32px;">
-  <a href="#" class="btn-primary">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-    Download on iOS
-  </a>
-  <a href="mailto:celine@proofrecoveryapp.com" class="btn-outline">Get in touch</a>
-</div>
-<p class="cta-note reveal">Free for every patient. Used alongside treatment, never instead of it.</p>
+<!-- IN THE APP -->
+<section id="inside" class="inside">
+  <div class="wrap">
+    <h2>What else is in the app</h2>
+    <div class="apps">
+      <div class="app s7 c-dark on-dark"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c3-4 5 4 8 0s5 4 8 0l4 0M2 16c3-4 5 4 8 0s5 4 8 0l4 0"/></svg></div><div><h3>Coping skills</h3><p>Grounding, urge surfing, self-compassion, a body scan, and thought defusion, which is practice at noticing a thought without obeying it.</p></div></div>
+      <div class="app s5 c-sand"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.6-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6.400-8 11-8 11z"/></svg></div><div><h3>Pause</h3><p>A quick pause that has nothing to do with food. Notice what your body is doing and what you're feeling.</p></div></div>
+      <div class="app s5 c-teal on-dark"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></div><div><h3>Support</h3><p>Your reasons for recovery, in your own words, kept next to helplines for when you need a person.</p></div></div>
+      <div class="app s7 c-blue"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6"/><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg></div><div><h3>Eating with others</h3><p>Support before, during and after a meal with other people.</p></div></div>
+      <div class="app s7 c-white"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12"/></svg></div><div><h3>Journal</h3><p>The kind thoughts you've written, there to reread when you've forgotten.</p></div></div>
+      <div class="app s5 c-sand"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6V3M15 6V3"/></svg></div><div><h3>Recipes</h3><p>Ideas for when deciding what to make is the hard part.</p></div></div>
+    </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- THERAPIES -->
+<section id="approach" class="from">
+  <div class="wrap split">
+    <div>
+      <h2>Where the ideas come from</h2>
+      <p class="lede soft">proof. borrows from therapies clinicians already use.</p>
+    </div>
+    <div>
+      <details open><summary>Exposure and response prevention</summary><p>The thinking behind the meal check-ins: say what you're afraid of, stay with it without acting on the urge, and find out whether it happens.</p></details>
+      <details><summary>Acceptance and commitment therapy</summary><p>Where thought defusion comes from. A thought can be noticed without being obeyed.</p></details>
+      <details><summary>Cognitive and dialectical behavior therapy</summary><p>CBT looks at how thoughts, feelings and actions affect each other. DBT teaches ways to get through intense emotion without acting on it.</p></details>
+      <details><summary>Interoceptive awareness</summary><p>Noticing what's going on inside your body and putting a name to it. Pause is practice at this.</p></details>
+      <p class="disclaimer">proof. is a supportive tool for use alongside professional treatment. It is not a medical device, does not provide clinical care, and does not replace a licensed provider. <a href="/disclaimer.html">Read the full medical disclaimer</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLINICIANS -->
+<section id="clinicians" class="clin">
+  <div class="wrap split">
+    <h2>Do you treat eating disorders?</h2>
+    <div>
+      <p class="clin-text">We're working on what proof. could offer clinicians, and it isn't ready yet. If you'd like to hear what's coming, or tell us what would help your patients between sessions, reach out.</p>
+      <button class="btn" onclick="openModal('request')">Get in touch</button>
+    </div>
+  </div>
+</section>
+
+<!-- END -->
+<section class="end">
+  <div class="end-clip"><svg class="w b" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 5 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#A5BBA9"/></svg><svg class="w c" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 5 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#21252D"/></svg></div>
+  <div class="wrap">
+    <h2>Free for patients, always.</h2>
+    <p>Too many people with eating disorders can't get the care they need. Cost won't be what keeps someone from using proof. It isn't out yet, but write to us and we'll tell you when it is.</p>
+    <a class="btn sand" href="mailto:celine@proofrecoveryapp.com?subject=Tell%20me%20when%20proof.%20is%20out">Email us to hear when it's out</a>
+    <p class="help">Need to talk to someone now? In the US, the National Alliance for Eating Disorders helpline is <a href="tel:+18666621235">866-662-1235</a>, Monday to Friday, 9 am to 7 pm ET. In a crisis, call or text <a href="tel:988">988</a> at any hour.</p>
+  </div>
+</section>
+
 <footer>
-  <div class="footer-logo">proof<span>.</span></div>
-  <div class="footer-links">
-    <a href="/privacy.html">Privacy Policy</a>
-<a href="/terms.html">Terms of Use</a>
-<a href="/disclaimer.html">Medical Disclaimer</a>
-<a href="/security.html">Security</a>
-<a href="mailto:celine@proofrecoveryapp.com">Contact</a>
-  </div>
-  <div class="footer-copy">© 2026 Proof Health Technologies LLC · Boston, MA</div>
+  <div class="wrap"><div>
+    <nav aria-label="Footer">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Use</a>
+      <a href="/disclaimer.html">Medical Disclaimer</a>
+      <a href="/security.html">Security</a>
+      <a href="mailto:celine@proofrecoveryapp.com">Contact</a>
+    </nav>
+    <span>© 2026 Proof Health Technologies LLC, Boston, MA</span>
+  </div></div>
 </footer>
 
 <!-- CLINICIAN MODAL -->
 <div class="modal-overlay" id="clinicianModal" onclick="handleOverlayClick(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-logo">proof<span>.</span> <span style="font-family:'DM Sans';font-size:13px;color:var(--muted);font-weight:400;">for clinicians</span></div>
-    <div class="modal-subtitle" id="modal-subtitle">Sign in to access your clinician dashboard, or request access to get started.</div>
-
-    <div class="modal-tabs">
-      <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Sign in</button>
-      <button class="modal-tab" id="tab-request" onclick="switchTab('request')">Request access</button>
-    </div>
- <!-- LOGIN FORM -->
-    <div class="modal-form" id="form-login">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <h2 id="modal-title">proof. for clinicians</h2>
+    <p class="modal-subtitle" id="modal-subtitle"></p>
+    <!-- REQUEST FORM -->
+    <form class="modal-form" id="form-request" novalidate onsubmit="event.preventDefault(); submitRequestForm();">
       <div class="form-group">
-        <label class="form-label">Email address</label>
-        <input class="form-input" type="email" id="login-email" placeholder="you@clinic.com">
+        <label class="form-label" for="request-name">Full name</label>
+        <input class="form-input" type="text" id="request-name" autocomplete="name">
       </div>
       <div class="form-group">
-        <label class="form-label">Password</label>
-        <input class="form-input" type="password" id="login-password" placeholder="••••••••">
-      </div>
-        <button class="form-btn" id="login-submit-btn" onclick="signInClinician()">Sign in</button>
-      <div class="form-status" id="login-status" style="font-size:12px;text-align:center;min-height:16px;margin-top:2px;"></div>
-      <div class="form-footer"><a href="#">Forgot password?</a></div>
-    </div>
-
-       <!-- REQUEST FORM -->
-    <div class="modal-form" id="form-request" style="display:none;">
-      <div class="form-group">
-        <label class="form-label">Full name</label>
-        <input class="form-input" type="text" id="request-name" placeholder="Dr. Jane Smith">
+        <label class="form-label" for="request-email">Email address</label>
+        <input class="form-input" type="email" id="request-email" autocomplete="email">
       </div>
       <div class="form-group">
-        <label class="form-label">Email address</label>
-        <input class="form-input" type="email" id="request-email" placeholder="you@clinic.com">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Role</label>
-        <select class="form-select form-input" id="request-role">
+        <label class="form-label" for="request-role">Role</label>
+        <select class="form-input" id="request-role">
           <option value="" disabled selected>Select your role</option>
           <option>Therapist / Psychologist</option>
           <option>Psychiatrist</option>
           <option>Registered Dietitian</option>
-          <option>Physician / Paediatrician</option>
+          <option>Physician / Pediatrician</option>
           <option>Social Worker</option>
           <option>Other</option>
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">Practice or institution</label>
-        <input class="form-input" type="text" id="request-practice" placeholder="e.g. Private practice, Hospital name">
+        <label class="form-label" for="request-practice">Practice or institution</label>
+        <input class="form-input" type="text" id="request-practice" autocomplete="organization">
       </div>
-      <button class="form-btn" id="request-submit-btn" style="background:var(--terra);" onclick="submitRequestForm()">Submit request →</button>
-      <div class="form-status" id="request-status" style="font-size:12px;text-align:center;min-height:16px;margin-top:2px;"></div>
-      <div class="form-footer">We'll be in touch within 48 hours.</div>
-    </div>
+      <button class="btn" type="submit" id="request-submit-btn">Send</button>
+      <div class="form-status" id="request-status" role="status"></div>
+    </form>
+
+    <!-- LOGIN FORM: not linked on the page, opens only at /?clinician=login -->
+    <form class="modal-form" id="form-login" style="display:none;" novalidate onsubmit="event.preventDefault(); signInClinician();">
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email address</label>
+        <input class="form-input" type="email" id="login-email" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input class="form-input" type="password" id="login-password" autocomplete="current-password">
+      </div>
+      <button class="btn" type="submit" id="login-submit-btn">Sign in</button>
+      <div class="form-status" id="login-status" role="status"></div>
+      <div class="form-footer">Forgot your password? <a href="mailto:celine@proofrecoveryapp.com?subject=Clinician%20password%20reset">Email us</a>.</div>
+    </form>
   </div>
 </div>
 
 <script>
-try {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-} catch(e) {
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+const FORM_ENDPOINT = "https://formspree.io/f/xnpqlybk";
+const SUPABASE_URL = 'https://sihdfuuzrjuuhymivrdg.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpaGRmdXV6cmp1dWh5bWl2cmRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI1MjI1NDUsImV4cCI6MjA4ODA5ODU0NX0.W6_JGD3qPn9jwPhm3_8b11uZvD5tHA7sh832bixSDT8';
+const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const OK_COLOR = '#3D6B45';
+const ERR_COLOR = '#A3473A';
+let lastFocus = null;
+
+function setStatus(id, color, text) {
+  const el = document.getElementById(id);
+  el.style.color = color;
+  el.textContent = text;
 }
 
-const clinicianParam = new URLSearchParams(window.location.search).get('clinician');
-if (clinicianParam === 'login') {
-  setTimeout(() => openModal(), 100);
-} else if (clinicianParam === 'request') {
-  setTimeout(() => { openModal(); switchTab('request'); }, 100);
-}
-
-function openModal() {
+function openModal(tab) {
+  lastFocus = document.activeElement;
+  showForm(tab || 'request');
   document.getElementById('clinicianModal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  document.getElementById('modal-close').focus();
 }
 function closeModal() {
-  document.getElementById('clinicianModal').classList.remove('open');
+  const modal = document.getElementById('clinicianModal');
+  if (!modal.classList.contains('open')) return;
+  modal.classList.remove('open');
   document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
 }
 function handleOverlayClick(e) {
   if (e.target === document.getElementById('clinicianModal')) closeModal();
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-function switchTab(tab) {
-  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
-  document.getElementById('tab-request').classList.toggle('active', tab === 'request');
-  document.getElementById('form-login').style.display = tab === 'login' ? 'flex' : 'none';
-  document.getElementById('form-request').style.display = tab === 'request' ? 'flex' : 'none';
-  document.getElementById('modal-subtitle').textContent = tab === 'login'
-    ? 'Sign in to access your clinician dashboard, or request access to get started.'
-    : "Tell us a bit about yourself and we'll set you up within 48 hours.";
+function showForm(tab) {
+  const login = tab === 'login';
+  document.getElementById('form-login').style.display = login ? 'flex' : 'none';
+  document.getElementById('form-request').style.display = login ? 'none' : 'flex';
+  document.getElementById('modal-subtitle').textContent = login
+    ? 'For clinicians we have already set up with an account.'
+    : "Tell us who you are and we'll reply within 48 hours.";
 }
 
-function toggleMenu() {
-  const nav = document.getElementById('navLinks');
-  const ham = document.getElementById('hamburger');
-  nav.classList.toggle('open');
-  ham.classList.toggle('open');
-  document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+// The dot on the distress wave moves to whichever part of the meal you pick
+const curveLine = document.getElementById('curveLine');
+const dot = document.getElementById('dot');
+let dotX = 600, dotFrame = 0;
+function placeDot(x) {
+  dotX = x;
+  let lo = 0, hi = curveLine.getTotalLength();
+  for (let i = 0; i < 18; i++) {
+    const mid = (lo + hi) / 2;
+    if (curveLine.getPointAtLength(mid).x < x) lo = mid; else hi = mid;
+  }
+  dot.style.left = (x / 12) + '%';
+  dot.style.top = curveLine.getPointAtLength(lo).y / 250 * curveLine.ownerSVGElement.clientHeight + 'px';
 }
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    document.getElementById('navLinks').classList.remove('open');
-    document.getElementById('hamburger').classList.remove('open');
-    document.body.style.overflow = '';
-  });
-});
+function moveDot(target) {
+  cancelAnimationFrame(dotFrame);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return placeDot(target);
+  const from = dotX, start = performance.now();
+  (function step(now) {
+    const t = Math.min(Math.max((now - start) / 900, 0), 1);
+    placeDot(from + (target - from) * (t < .5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2));
+    if (t < 1) dotFrame = requestAnimationFrame(step);
+  })(start);
+}
+document.querySelectorAll('.phase').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.phase').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  moveDot(Number(btn.dataset.x));
+  const phase = btn.dataset.phase;
+  document.getElementById('testTitle').textContent = phase === 'after' ? 'A fear you tested' : phase === 'during' ? "A fear you're testing" : 'What you expect';
+  const answer = document.getElementById('testAnswer');
+  answer.textContent = phase === 'after' ? "It didn't happen" : phase === 'during' ? 'Still finding out' : 'Not tested yet';
+  answer.classList.toggle('done', phase === 'after');
+}));
+placeDot(600);
+window.addEventListener('resize', () => placeDot(dotX));
 
-const FORM_ENDPOINT = "https://formspree.io/f/xnpqlybk";
-
-const SUPABASE_URL = 'https://sihdfuuzrjuuhymivrdg.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpaGRmdXV6cmp1dWh5bWl2cmRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI1MjI1NDUsImV4cCI6MjA4ODA5ODU0NX0.W6_JGD3qPn9jwPhm3_8b11uZvD5tHA7sh832bixSDT8';
-const sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Links such as /?clinician=login open the window directly
+const clinicianParam = new URLSearchParams(window.location.search).get('clinician');
+if (clinicianParam === 'login' || clinicianParam === 'request') openModal(clinicianParam);
 
 async function signInClinician() {
   const email = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
-  const statusEl = document.getElementById('login-status');
   const btnEl = document.getElementById('login-submit-btn');
 
   if (!email || !password) {
-    statusEl.style.color = '#C4705F';
-    statusEl.textContent = 'Please enter your email and password.';
+    setStatus('login-status', ERR_COLOR, 'Enter your email and password.');
+    return;
+  }
+  if (!sbClient) {
+    setStatus('login-status', ERR_COLOR, "Sign in didn't load. Refresh the page and try again.");
     return;
   }
 
-  const originalText = btnEl.textContent;
   btnEl.disabled = true;
   btnEl.textContent = 'Signing in…';
-  statusEl.textContent = '';
+  setStatus('login-status', OK_COLOR, '');
 
   const { error } = await sbClient.auth.signInWithPassword({ email, password });
-
   if (error) {
-    statusEl.style.color = '#C4705F';
-    statusEl.textContent = 'Incorrect email or password.';
+    setStatus('login-status', ERR_COLOR, 'Incorrect email or password.');
     btnEl.disabled = false;
-    btnEl.textContent = originalText;
+    btnEl.textContent = 'Sign in';
     return;
   }
-
-  statusEl.style.color = '#3D6B45';
-  statusEl.textContent = 'Signed in — redirecting…';
+  setStatus('login-status', OK_COLOR, 'Signed in. Opening your account…');
   window.location.href = '/clinician.html';
 }
 
 async function submitRequestForm() {
-  const name = document.getElementById('request-name').value.trim();
-  const email = document.getElementById('request-email').value.trim();
-  const role = document.getElementById('request-role').value;
-  const practice = document.getElementById('request-practice').value.trim();
-  const statusEl = document.getElementById('request-status');
+  const ids = ['request-name', 'request-email', 'request-role', 'request-practice'];
+  const [name, email, role, practice] = ids.map(id => document.getElementById(id).value.trim());
   const btnEl = document.getElementById('request-submit-btn');
 
   if (!name || !email || !role || !practice) {
-    statusEl.style.color = '#C4705F';
-    statusEl.textContent = 'Please fill in every field.';
+    setStatus('request-status', ERR_COLOR, 'Please fill in every field.');
     return;
   }
 
-  const originalText = btnEl.textContent;
   btnEl.disabled = true;
   btnEl.textContent = 'Sending…';
-  statusEl.textContent = '';
+  setStatus('request-status', OK_COLOR, '');
 
   try {
     const res = await fetch(FORM_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ form: 'Clinician access request', name, email, role, practice })
+      body: JSON.stringify({ form: 'Clinician interest', name, email, role, practice })
     });
     if (!res.ok) throw new Error('Request failed');
-    statusEl.style.color = '#3D6B45';
-    statusEl.textContent = "Request received — we'll be in touch within 48 hours.";
-    document.getElementById('request-name').value = '';
-    document.getElementById('request-email').value = '';
-    document.getElementById('request-role').value = '';
-    document.getElementById('request-practice').value = '';
+    setStatus('request-status', OK_COLOR, "Sent. We'll reply within 48 hours.");
+    ids.forEach(id => { document.getElementById(id).value = ''; });
   } catch (err) {
-    statusEl.style.color = '#C4705F';
-    statusEl.textContent = 'Something went wrong — please email celine@proofrecoveryapp.com directly.';
+    setStatus('request-status', ERR_COLOR, "That didn't send. Please email celine@proofrecoveryapp.com instead.");
   } finally {
     btnEl.disabled = false;
-    btnEl.textContent = originalText;
+    btnEl.textContent = 'Send';
   }
 }
 </script>
