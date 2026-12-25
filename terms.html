@@ -3,248 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terms & Conditions — proof.</title>
-<meta name="description" content="Terms and Conditions for proof., the free eating disorder recovery app.">
+<title>Terms &amp; Conditions | proof.</title>
+<meta name="description" content="The terms for using proof., including who can use it, your account, and the content you create.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
-  --bg:      #F7F4EE;
-  --dark:    #1A2E38;
-  --terra:   #3A7A9A;
-  --sage:    #7AB8C8;
-  --warm:    #F0E8D0;
-  --sand:    #E8D5A8;
-  --muted:   #6A9AAA;
-  --border:  #D0E4EC;
-  --card:    #FFFFFF;
+  --bg: #F9F8F4; --mist: #EEF0EB; --dark: #21252D; --slate: #5D6678;
+  --green: #587360; --sage: #7F9984; --soft: #454C57;
 }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+body { font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; font-size: 18px; line-height: 1.6; background: var(--bg); color: var(--dark); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(22px, 5vw, 72px); }
+.logo { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px; line-height: 1; color: var(--slate); text-decoration: none; }
+.logo span { color: var(--sage); }
 
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+.bar { position: fixed; z-index: 100; top: 16px; left: 16px; right: 16px; max-width: 1100px; min-height: 60px; margin: 0 auto; padding: 8px 26px; display: flex; align-items: center; justify-content: space-between; border-radius: 100px; background: rgba(255,255,255,0.82); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 8px 30px rgba(33,37,45,0.12); font-size: 16px; font-weight: 500; }
+.bar a:not(.logo) { text-decoration: none; }
+.bar a:not(.logo):hover { color: var(--green); }
 
-body::after { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"); opacity: 1; }
+.top { position: relative; overflow: hidden; background: var(--mist); padding: 148px 0 190px; }
+.top .wrap { position: relative; z-index: 4; }
+h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(44px, 5.6vw, 78px); line-height: 1.06; }
+.intro { font-size: 21px; line-height: 1.5; max-width: 32em; margin-top: 22px; }
+.date { font-size: 16px; color: var(--soft); margin-top: 16px; }
 
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 52px;
-  background: rgba(247,244,238,0.9);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(208,228,236,0.4);
+.w { position: absolute; left: 0; bottom: -1px; width: 200%; display: block; animation: drift 26s linear infinite; }
+.w path { vector-effect: non-scaling-stroke; }
+.w.a { height: 150px; animation-duration: 38s; animation-direction: reverse; }
+.w.b { height: 105px; animation-duration: 30s; }
+.w.c { height: 66px; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+.doc { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 80px; padding-top: 56px; padding-bottom: 180px; align-items: start; }
+.toc { position: sticky; top: 104px; font-size: 16px; line-height: 1.35; }
+.toc ul { list-style: none; }
+.toc a { display: block; padding: 6px 0; text-decoration: none; color: var(--soft); }
+.toc a:hover { color: var(--dark); text-decoration: underline; }
+.policy { max-width: 680px; }
+.policy section + section { margin-top: 52px; }
+.policy h2 { font-size: 32px; line-height: 1.15; margin-bottom: 14px; }
+.policy p, .policy li { color: var(--soft); overflow-wrap: break-word; }
+.policy p + p { margin-top: 16px; }
+.policy ul { padding-left: 1.15em; }
+.policy li + li { margin-top: 9px; }
+.policy li::marker { color: var(--sage); }
+.policy .box { background: #DDE4DC; border-radius: 28px; padding: 34px 36px 36px; }
+.tm { margin-top: 52px; font-size: 16px; }
+
+footer { position: relative; background: var(--dark); color: #AEB6B1; font-size: 15px; padding: 44px 0; }
+.clip { position: absolute; left: 0; right: 0; top: -110px; height: 111px; overflow: hidden; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+footer nav a { text-decoration: none; }
+footer nav a:hover { text-decoration: underline; }
+footer a:focus-visible { outline-color: #A5BBA9; }
+
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+  .top { padding: 120px 0 130px; }
+  .intro { font-size: 18px; }
+  .w.a { height: 105px; } .w.b { height: 78px; } .w.c { height: 50px; }
+  .doc { grid-template-columns: minmax(0, 1fr); padding-top: 36px; }
+  .toc { display: none; }
+  .policy h2 { font-size: 28px; }
+  .policy .box { padding: 26px 24px 28px; border-radius: 24px; }
 }
-.nav-logo { font-family: 'Playfair Display', serif; font-size: 24px; letter-spacing: -0.5px; color: var(--dark); text-decoration: none; }
-.nav-logo span { color: var(--terra); }
-.nav-back { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
-.nav-back:hover { color: var(--dark); }
-
-.page-wrap {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 130px 52px 100px;
-}
-
-.legal-eyebrow {
-  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
-  color: var(--terra); font-weight: 600; margin-bottom: 14px;
-  display: flex; align-items: center; gap: 8px;
-}
-.legal-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--terra); }
-
-h1.legal-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.06;
-  letter-spacing: -2px;
-  color: var(--dark);
-  margin-bottom: 14px;
-}
-
-.legal-date {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 52px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border);
-}
-
-.legal-intro {
-  font-family: 'Lora', serif;
-  font-size: 17px;
-  line-height: 1.78;
-  color: #4A6A78;
-  margin-bottom: 44px;
-}
-
-.legal-section { margin-bottom: 36px; }
-
-.legal-section-title {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--terra);
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.legal-section-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
-.legal-section p {
-  font-size: 14px;
-  color: #3A5460;
-  line-height: 1.82;
-}
-
-.legal-highlight {
-  background: var(--warm);
-  border-left: 3px solid var(--sand);
-  border-radius: 0 12px 12px 0;
-  padding: 18px 22px;
-  margin: 16px 0;
-  font-size: 13px;
-  color: #5A4A30;
-  line-height: 1.7;
-}
-
-.legal-contact {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(58,122,154,0.08);
-  border: 1px solid rgba(58,122,154,0.18);
-  border-radius: 100px;
-  padding: 6px 16px;
-  font-size: 13px;
-  color: var(--terra);
-  text-decoration: none;
-  margin-top: 8px;
-  transition: background 0.2s;
-}
-.legal-contact:hover { background: rgba(58,122,154,0.15); }
-
-.legal-trademark {
-  margin-top: 52px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-  font-size: 11px;
-  color: rgba(106,154,170,0.5);
-}
-
-footer {
-  background: #111E26;
-  padding: 44px 52px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-.footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: rgba(200,223,232,0.3); }
-.footer-logo span { color: rgba(122,184,200,0.3); }
-.footer-links { display: flex; gap: 24px; }
-.footer-links a { font-size: 12px; color: rgba(122,184,200,0.25); text-decoration: none; transition: color 0.2s; }
-.footer-links a:hover { color: rgba(122,184,200,0.55); }
-.footer-copy { font-size: 11px; color: rgba(122,184,200,0.18); }
-
-@keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-.fade-in { opacity: 0; animation: up 0.7s ease 0.1s forwards; }
-
-@media (max-width: 768px) {
-  nav { padding: 16px 24px; }
-  .page-wrap { padding: 110px 24px 80px; }
-  footer { flex-direction: column; padding: 32px 24px; gap: 14px; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .w { animation: none; } }
+@media print { .bar, .w, .toc, .clip { display: none; } .top { padding: 0; } .doc { display: block; padding-bottom: 20px; } }
 </style>
 </head>
 <body>
 
-<nav>
-  <a href="/" class="nav-logo">proof<span>.</span></a>
-  <a href="/" class="nav-back">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-    Back to home
-  </a>
-</nav>
-
-<div class="page-wrap fade-in">
-
-  <div class="legal-eyebrow"><div class="legal-eyebrow-dot"></div>Legal</div>
-  <h1 class="legal-h1">Terms &amp; Conditions</h1>
-  <p class="legal-date">Last updated: March 2026</p>
-
-  <p class="legal-intro">By using proof., you agree to these Terms &amp; Conditions. Please read them carefully.</p>
-
-  <div class="legal-section">
-    <div class="legal-section-title">About proof.</div>
-    <p>proof.™ is a wellness support application for eating disorder recovery, operated by Proof Health Technologies LLC. proof. is not a medical service, therapy platform, or crisis service.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Eligibility</div>
-    <p>You must be at least 13 years old to use proof.. If you are between 13 and 17, you represent that you have obtained consent from a parent or legal guardian to use proof. and that your parent or guardian has reviewed and agreed to these Terms on your behalf.</p>
-    <p style="margin-top:10px;">By using proof., you confirm that you meet the applicable age requirements in your jurisdiction.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Medical Disclaimer</div>
-    <div class="legal-highlight">proof. is a wellness tool only. It does not provide medical advice, diagnosis, or treatment, and is not a substitute for professional eating disorder treatment or medical care.</div>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">User Responsibilities</div>
-    <p>You agree not to misuse the app, attempt to access other users' data, or use proof. in any way that could harm yourself or others.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Your Content</div>
-    <p>You own the content you create in proof.. By using the app, you grant proof. a limited license to store and display your content solely for the purpose of providing the service.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Limitation of Liability</div>
-    <p>To the fullest extent permitted by law, Proof Health Technologies LLC and its affiliates shall not be liable for any indirect, incidental, or consequential damages arising from your use of the app. proof. is provided "as is" without warranties of any kind.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Changes to Terms</div>
-    <p>We may update these terms from time to time. Continued use of proof. after changes constitutes acceptance of the updated terms.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Governing Law</div>
-    <p>These terms are governed by the laws of the Commonwealth of Massachusetts, United States.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Contact</div>
-    <p>Questions about these terms?</p>
-    <a href="mailto:celine@proofrecoveryapp.com" class="legal-contact">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      celine@proofrecoveryapp.com
-    </a>
-  </div>
-
-  <p class="legal-trademark">proof.™ is a trademark of Proof Health Technologies LLC.</p>
+<div class="bar">
+  <a href="/" class="logo">proof<span>.</span></a>
+  <a href="/">Back to home</a>
 </div>
 
-<footer>
-  <div class="footer-logo">proof<span>.</span></div>
-  <div class="footer-links">
-    <a href="/privacy.html">Privacy Policy</a>
-    <a href="/terms.html">Terms of Use</a>
-    <a href="/disclaimer.html">Medical Disclaimer</a>
-    <a href="mailto:celine@proofrecoveryapp.com">Contact</a>
+<div class="top">
+  <svg class="w a" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 -10 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#DDE4DC" stroke="#7F9984" stroke-width="2.5"/></svg>
+  <svg class="w b" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 0 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#C3CDC4" stroke="#8D948F" stroke-width="1.5"/></svg>
+  <svg class="w c" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 5 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#F9F8F4"/></svg>
+  <div class="wrap">
+    <h1>Terms &amp; Conditions</h1>
+    <p class="intro">By using proof., you agree to these Terms &amp; Conditions. Please read them carefully.</p>
+    <p class="date">Last updated: December 2026</p>
   </div>
-  <div class="footer-copy">© 2026 Proof Health Technologies LLC · Boston, MA</div>
+</div>
+
+<main class="wrap doc">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#about-proof">About proof.</a></li>
+      <li><a href="#eligibility">Eligibility</a></li>
+      <li><a href="#medical-disclaimer">Medical Disclaimer</a></li>
+      <li><a href="#user-responsibilities">User Responsibilities</a></li>
+      <li><a href="#your-account">Your Account</a></li>
+      <li><a href="#your-content">Your Content</a></li>
+      <li><a href="#limitation-of-liability">Limitation of Liability</a></li>
+      <li><a href="#changes-to-terms">Changes to Terms</a></li>
+      <li><a href="#governing-law">Governing Law</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="policy">
+    <section id="about-proof">
+      <h2>About proof.</h2>
+      <p>proof.® is a wellness support application for eating disorder recovery, operated by Proof Health Technologies LLC. proof. is not a medical service, therapy platform, or crisis service.</p>
+    </section>
+    <section id="eligibility">
+      <h2>Eligibility</h2>
+      <p>You must be at least 13 years old to use proof. If you are between 13 and 17, you represent that you have obtained consent from a parent or legal guardian to use proof. and that your parent or guardian has reviewed and agreed to these Terms on your behalf.</p>
+      <p>By using proof., you confirm that you meet the applicable age requirements in your jurisdiction.</p>
+    </section>
+    <section id="medical-disclaimer" class="box">
+      <h2>Medical Disclaimer</h2>
+      <p>proof. is a wellness tool only. It does not provide medical advice, diagnosis, or treatment, and is not a substitute for professional eating disorder treatment or medical care.</p>
+    </section>
+    <section id="user-responsibilities">
+      <h2>User Responsibilities</h2>
+      <p>You agree not to misuse the app, attempt to access other users' data, or use proof. in any way that could harm yourself or others.</p>
+    </section>
+    <section id="your-account">
+      <h2>Your Account</h2>
+      <p>You are responsible for keeping your username and password private. Because proof. does not ask for your real email to sign up, we can only help you reset a forgotten password if you have added a recovery email in Settings → My Account.</p>
+      <p>Some information, such as your journal answers, is kept only on your phone. If you sign out, delete the app, or lose your phone, that information cannot be recovered.</p>
+      <p>You can delete your account at any time in Settings → My Account.</p>
+    </section>
+    <section id="your-content">
+      <h2>Your Content</h2>
+      <p>You own the content you create in proof. By using the app, you grant proof. a limited license to store and display your content solely for the purpose of providing the service.</p>
+    </section>
+    <section id="limitation-of-liability">
+      <h2>Limitation of Liability</h2>
+      <p>To the fullest extent permitted by law, Proof Health Technologies LLC and its affiliates shall not be liable for any indirect, incidental, or consequential damages arising from your use of the app. proof. is provided "as is" without warranties of any kind.</p>
+    </section>
+    <section id="changes-to-terms">
+      <h2>Changes to Terms</h2>
+      <p>We may update these terms from time to time. Continued use of proof. after changes constitutes acceptance of the updated terms.</p>
+    </section>
+    <section id="governing-law">
+      <h2>Governing Law</h2>
+      <p>These terms are governed by the laws of the Commonwealth of Massachusetts, United States.</p>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Questions about these terms? <a href="mailto:support@proofrecoveryapp.com">support@proofrecoveryapp.com</a></p>
+    </section>
+    <p class="tm">proof.® is a registered trademark of Celine Uhrich.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="clip"><svg class="w b" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 5 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#A5BBA9"/></svg><svg class="w c" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 5 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#21252D"/></svg></div>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Use</a>
+      <a href="/disclaimer.html">Medical Disclaimer</a>
+      <a href="/security.html">Security</a>
+      <a href="mailto:support@proofrecoveryapp.com">Contact</a>
+    </nav>
+    <span>© 2026 Proof Health Technologies LLC, Boston, MA</span>
+  </div>
 </footer>
 
 </body>
