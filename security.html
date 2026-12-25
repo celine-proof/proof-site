@@ -3,237 +3,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Security & Trust — proof.</title>
-<meta name="description" content="How proof. handles patient data, privacy, and security. Built for eating disorder recovery professionals.">
+<title>Security &amp; Trust | proof.</title>
+<meta name="description" content="How proof. protects what you enter, what stays on your phone, and who can see it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg: #F7F4EE; --dark: #1A2E38; --terra: #3A7A9A;
-  --sage: #7AB8C8; --warm: #F0E8D0; --sand: #E8D5A8;
-  --muted: #6A9AAA; --border: #D0E4EC; --card: #FFFFFF;
+  --bg: #F9F8F4; --mist: #EEF0EB; --dark: #21252D; --slate: #5D6678;
+  --green: #587360; --sage: #7F9984; --soft: #454C57;
 }
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-body::after { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"); }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+body { font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; font-size: 18px; line-height: 1.6; background: var(--bg); color: var(--dark); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(22px, 5vw, 72px); }
+.logo { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 28px; letter-spacing: -0.5px; line-height: 1; color: var(--slate); text-decoration: none; }
+.logo span { color: var(--sage); }
 
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 52px;
-  background: rgba(247,244,238,0.9); backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(208,228,236,0.4);
+.bar { position: fixed; z-index: 100; top: 16px; left: 16px; right: 16px; max-width: 1100px; min-height: 60px; margin: 0 auto; padding: 8px 26px; display: flex; align-items: center; justify-content: space-between; border-radius: 100px; background: rgba(255,255,255,0.82); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 8px 30px rgba(33,37,45,0.12); font-size: 16px; font-weight: 500; }
+.bar a:not(.logo) { text-decoration: none; }
+.bar a:not(.logo):hover { color: var(--green); }
+
+.top { position: relative; overflow: hidden; background: var(--mist); padding: 148px 0 190px; }
+.top .wrap { position: relative; z-index: 4; }
+h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(44px, 5.6vw, 78px); line-height: 1.06; }
+.intro { font-size: 21px; line-height: 1.5; max-width: 32em; margin-top: 22px; }
+.date { font-size: 16px; color: var(--soft); margin-top: 16px; }
+
+.w { position: absolute; left: 0; bottom: -1px; width: 200%; display: block; animation: drift 26s linear infinite; }
+.w path { vector-effect: non-scaling-stroke; }
+.w.a { height: 150px; animation-duration: 38s; animation-direction: reverse; }
+.w.b { height: 105px; animation-duration: 30s; }
+.w.c { height: 66px; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+.doc { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 80px; padding-top: 56px; padding-bottom: 180px; align-items: start; }
+.toc { position: sticky; top: 104px; font-size: 16px; line-height: 1.35; }
+.toc ul { list-style: none; }
+.toc a { display: block; padding: 6px 0; text-decoration: none; color: var(--soft); }
+.toc a:hover { color: var(--dark); text-decoration: underline; }
+.policy { max-width: 680px; }
+.policy section + section { margin-top: 52px; }
+.policy h2 { font-size: 32px; line-height: 1.15; margin-bottom: 14px; }
+.policy p, .policy li { color: var(--soft); overflow-wrap: break-word; }
+.policy p + p { margin-top: 16px; }
+.policy ul { padding-left: 1.15em; }
+.policy li + li { margin-top: 9px; }
+.policy li::marker { color: var(--sage); }
+.policy .box { background: #DDE4DC; border-radius: 28px; padding: 34px 36px 36px; }
+.tm { margin-top: 52px; font-size: 16px; }
+
+footer { position: relative; background: var(--dark); color: #AEB6B1; font-size: 15px; padding: 44px 0; }
+.clip { position: absolute; left: 0; right: 0; top: -110px; height: 111px; overflow: hidden; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+footer nav a { text-decoration: none; }
+footer nav a:hover { text-decoration: underline; }
+footer a:focus-visible { outline-color: #A5BBA9; }
+
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+  .top { padding: 120px 0 130px; }
+  .intro { font-size: 18px; }
+  .w.a { height: 105px; } .w.b { height: 78px; } .w.c { height: 50px; }
+  .doc { grid-template-columns: minmax(0, 1fr); padding-top: 36px; }
+  .toc { display: none; }
+  .policy h2 { font-size: 28px; }
+  .policy .box { padding: 26px 24px 28px; border-radius: 24px; }
 }
-.nav-logo { font-family: 'Playfair Display', serif; font-size: 24px; letter-spacing: -0.5px; color: var(--dark); text-decoration: none; }
-.nav-logo span { color: var(--terra); }
-.nav-back { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
-.nav-back:hover { color: var(--dark); }
-
-.page-wrap { max-width: 760px; margin: 0 auto; padding: 130px 52px 100px; }
-
-.legal-eyebrow { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-.legal-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--terra); }
-
-h1.legal-h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 56px); line-height: 1.06; letter-spacing: -2px; color: var(--dark); margin-bottom: 14px; }
-
-.legal-date { font-size: 12px; color: var(--muted); margin-bottom: 40px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
-
-.legal-intro { font-family: 'Lora', serif; font-size: 17px; line-height: 1.78; color: #4A6A78; margin-bottom: 52px; }
-
-/* Trust grid */
-.trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 52px; }
-.trust-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-.trust-card-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(58,122,154,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-.trust-card-icon svg { width: 18px; height: 18px; color: var(--terra); }
-.trust-card-title { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
-.trust-card-body { font-size: 12px; color: var(--muted); line-height: 1.7; }
-
-/* Sections */
-.legal-section { margin-bottom: 40px; }
-.legal-section-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--terra); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-.legal-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-.legal-section p { font-size: 14px; color: #3A5460; line-height: 1.82; }
-.legal-section p + p { margin-top: 10px; }
-
-.legal-highlight { background: var(--warm); border-left: 3px solid var(--sand); border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 16px 0; font-size: 13px; color: #5A4A30; line-height: 1.7; }
-
-/* Commitment list */
-.commit-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-.commit-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: #3A5460; line-height: 1.7; }
-.commit-check { width: 20px; height: 20px; border-radius: 6px; background: rgba(58,122,154,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-.commit-check svg { width: 11px; height: 11px; color: var(--terra); }
-
-/* CTA card */
-.cta-card { background: var(--dark); border-radius: 20px; padding: 36px; margin-top: 52px; }
-.cta-card h2 { font-family: 'Playfair Display', serif; font-size: 24px; color: #F7F4EE; margin-bottom: 10px; }
-.cta-card p { font-size: 14px; color: rgba(200,223,232,0.6); line-height: 1.75; margin-bottom: 24px; }
-.cta-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--sage); color: var(--dark); padding: 12px 24px; border-radius: 12px; font-size: 13px; font-weight: 600; text-decoration: none; transition: opacity 0.2s; }
-.btn-primary:hover { opacity: 0.85; }
-.btn-outline-light { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid rgba(122,184,200,0.3); color: rgba(200,223,232,0.7); padding: 11px 22px; border-radius: 12px; font-size: 13px; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
-.btn-outline-light:hover { border-color: var(--sage); color: var(--sage); }
-
-.legal-trademark { margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 11px; color: rgba(106,154,170,0.5); }
-
-footer { background: #111E26; padding: 44px 52px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-.footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: rgba(200,223,232,0.3); }
-.footer-logo span { color: rgba(122,184,200,0.3); }
-.footer-links { display: flex; gap: 24px; }
-.footer-links a { font-size: 12px; color: rgba(122,184,200,0.25); text-decoration: none; transition: color 0.2s; }
-.footer-links a:hover { color: rgba(122,184,200,0.55); }
-.footer-copy { font-size: 11px; color: rgba(122,184,200,0.18); }
-
-@keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-.fade-in { opacity: 0; animation: up 0.7s ease 0.1s forwards; }
-
-@media (max-width: 768px) {
-  nav { padding: 16px 24px; }
-  .page-wrap { padding: 110px 24px 80px; }
-  .trust-grid { grid-template-columns: 1fr; }
-  footer { flex-direction: column; padding: 32px 24px; gap: 14px; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .w { animation: none; } }
+@media print { .bar, .w, .toc, .clip { display: none; } .top { padding: 0; } .doc { display: block; padding-bottom: 20px; } }
 </style>
 </head>
 <body>
 
-<nav>
-  <a href="/" class="nav-logo">proof<span>.</span></a>
-  <a href="/" class="nav-back">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-    Back to home
-  </a>
-</nav>
-
-<div class="page-wrap fade-in">
-
-  <div class="legal-eyebrow"><div class="legal-eyebrow-dot"></div>For clinicians</div>
-  <h1 class="legal-h1">Security &amp; Trust</h1>
-  <p class="legal-date">Updated March 2026</p>
-
-  <p class="legal-intro">proof. was built to sit alongside clinical treatment — which means the people using it are often in a vulnerable place. We take that seriously in how we handle their data.</p>
-
-  <!-- Trust grid -->
-  <div class="trust-grid">
-    <div class="trust-card">
-      <div class="trust-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-      </div>
-      <div class="trust-card-title">Encrypted in transit &amp; at rest</div>
-      <div class="trust-card-body">All patient data is encrypted using industry-standard protocols. Data in transit uses TLS. Data at rest is encrypted by our infrastructure provider.</div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-      </div>
-      <div class="trust-card-title">Patient-controlled data</div>
-      <div class="trust-card-body">Patients own their data. Clinician access requires explicit consent via a patient-generated link code. Patients can remove clinician access or delete their account at any time.</div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-      </div>
-      <div class="trust-card-title">Automatic session timeouts</div>
-      <div class="trust-card-body">The app automatically signs patients out after 24 minutes of inactivity, and when the app is backgrounded — protecting sensitive data on shared or borrowed devices.</div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10a8 8 0 00-16 0c0 6 8 10 8 10z"/></svg>
-      </div>
-      <div class="trust-card-title">No calorie tracking, ever</div>
-      <div class="trust-card-body">proof. does not collect calorie counts, weights, or body measurements — by design. The app tracks distress, not restriction.</div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-      </div>
-      <div class="trust-card-title">No advertising</div>
-      <div class="trust-card-body">proof. is free for patients and contains no advertising. We do not sell patient data to third parties under any circumstances.</div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      </div>
-      <div class="trust-card-title">Built in Massachusetts</div>
-      <div class="trust-card-body">Proof Health Technologies LLC is based in Boston, MA. Data security practices are designed in accordance with Massachusetts data security regulations (201 CMR 17.00).</div>
-    </div>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Infrastructure</div>
-    <p>proof. is built on <strong>Supabase</strong>, a trusted infrastructure provider used by thousands of healthcare-adjacent applications. All data is stored on servers in the United States. Supabase provides encryption at rest and in transit, role-based access controls, and detailed audit logging.</p>
-    <p>The app is distributed exclusively through Apple's App Store under Bundle ID <code style="font-size:12px;background:rgba(58,122,154,0.08);padding:2px 6px;border-radius:4px;color:var(--terra);">com.proofrecoveryapp.proof</code>.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">What proof. is — and isn't</div>
-    <div class="legal-highlight">
-      proof. is a wellness support tool designed to complement professional eating disorder treatment. It is not a medical device, clinical service, crisis line, or therapy platform. Use of proof. does not create a clinical relationship between patients and Proof Health Technologies LLC.
-    </div>
-    <p>proof. is not a covered entity or business associate under HIPAA. Patients use the app voluntarily and agree to the Terms &amp; Conditions and Medical Disclaimer on first launch, which clearly explain the nature and limitations of the tool.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Patient data access</div>
-    <p>By default, only the patient can see their own data. Clinician access requires the patient to explicitly share their 6-character link code — generated in the patient's app settings. Patients can unlink a clinician at any time from within the app.</p>
-    <p>Clinicians access patient data through a secure web portal at proofrecoveryapp.com/clinician, authenticated via email and password. Clinician accounts are manually reviewed and approved before access is granted.</p>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Our commitments</div>
-    <ul class="commit-list">
-      <li>
-        <div class="commit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-        We will never sell, rent, or share patient data with third parties for marketing or commercial purposes.
-      </li>
-      <li>
-        <div class="commit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-        We will never collect calorie counts, body weights, or body measurements — by design, not just by policy.
-      </li>
-      <li>
-        <div class="commit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-        proof. will remain free for patients. This is a permanent commitment, not a launch offer.
-      </li>
-      <li>
-        <div class="commit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-        Patients can request deletion of their account and all associated data at any time, processed within 30 days.
-      </li>
-      <li>
-        <div class="commit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-        We will notify clinician partners promptly in the event of any security incident affecting patient data.
-      </li>
-    </ul>
-  </div>
-
-  <div class="legal-section">
-    <div class="legal-section-title">Questions &amp; security contact</div>
-    <p>Security questions, data requests, or partnership enquiries — contact us directly at <a href="mailto:celine@proofrecoveryapp.com" style="color:var(--terra);text-decoration:none;">celine@proofrecoveryapp.com</a>. We respond to all clinical and security enquiries within 48 hours.</p>
-  </div>
-
-  <!-- CTA for clinicians -->
-  <div class="cta-card">
-    <h2>Interested in proof. for your practice?</h2>
-    <p>Request clinician access, download our one-page clinical overview, or get in touch directly. We're happy to answer any questions before you recommend proof. to patients.</p>
-    <div class="cta-buttons">
-     <a href="/?clinician=request" class="btn-primary">Request clinician access →</a>
-      <a href="mailto:celine@proofrecoveryapp.com" class="btn-outline-light">Get in touch</a>
-    </div>
-  </div>
-
-  <p class="legal-trademark">proof.™ is a trademark of Proof Health Technologies LLC. © 2026 Proof Health Technologies LLC · Boston, MA</p>
-
+<div class="bar">
+  <a href="/" class="logo">proof<span>.</span></a>
+  <a href="/">Back to home</a>
 </div>
 
-<footer>
-  <div class="footer-logo">proof<span>.</span></div>
-  <div class="footer-links">
-    <a href="/privacy.html">Privacy Policy</a>
-    <a href="/terms.html">Terms of Use</a>
-    <a href="/disclaimer.html">Medical Disclaimer</a>
-    <a href="/security.html">Security</a>
-    <a href="mailto:celine@proofrecoveryapp.com">Contact</a>
+<div class="top">
+  <svg class="w a" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 -10 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#DDE4DC" stroke="#7F9984" stroke-width="2.5"/></svg>
+  <svg class="w b" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 0 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#C3CDC4" stroke="#8D948F" stroke-width="1.5"/></svg>
+  <svg class="w c" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 5 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#F9F8F4"/></svg>
+  <div class="wrap">
+    <h1>Security &amp; Trust</h1>
+    <p class="intro">The people using proof. are often in a vulnerable place. This page explains how we protect what they enter.</p>
+    <p class="date">Last updated: December 2026</p>
   </div>
-  <div class="footer-copy">© 2026 Proof Health Technologies LLC · Boston, MA</div>
+</div>
+
+<main class="wrap doc">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#who-can-see-your-entries">Who Can See Your Entries</a></li>
+      <li><a href="#how-your-information-is-protected">How Your Information Is Protected</a></li>
+      <li><a href="#what-stays-on-your-phone">What Stays on Your Phone</a></li>
+      <li><a href="#what-we-leave-out">What We Leave Out</a></li>
+      <li><a href="#where-information-is-stored">Where Information Is Stored</a></li>
+      <li><a href="#what-proof-is-not">What proof. Is Not</a></li>
+      <li><a href="#our-commitments">Our Commitments</a></li>
+      <li><a href="#questions">Questions</a></li>
+    </ul>
+  </nav>
+  <div class="policy">
+    <section id="who-can-see-your-entries" class="box">
+      <h2>Who Can See Your Entries</h2>
+      <p>Each person can only access their own information. A clinician cannot access your account remotely. If you choose to share a summary with your care team, you send it yourself.</p>
+    </section>
+    <section id="how-your-information-is-protected">
+      <h2>How Your Information Is Protected</h2>
+      <ul>
+        <li>Entries stored in your account are encrypted in transit and at rest.</li>
+        <li>Health information saved on your phone is encrypted too. The key is kept in your phone's secure storage and only works while your phone is unlocked.</li>
+        <li>You can turn on a Face ID lock. Your phone handles Face ID, and proof. never receives your face data.</li>
+        <li>Reminders on your lock screen are vague by default, so other people can't tell what they're about.</li>
+      </ul>
+    </section>
+    <section id="what-stays-on-your-phone">
+      <h2>What Stays on Your Phone</h2>
+      <p>The name you'd like to be called, your answers to the daily journal prompt, and your saved self-compassion phrase are kept only on your phone and are never sent to us.</p>
+    </section>
+    <section id="what-we-leave-out">
+      <h2>What We Leave Out</h2>
+      <p>proof. does not collect calorie counts, weights, or body measurements. We leave them out on purpose. We also don't collect your precise location, contacts, photos, advertising identifiers, or data from Apple Health.</p>
+    </section>
+    <section id="where-information-is-stored">
+      <h2>Where Information Is Stored</h2>
+      <p>Accounts and entries are stored with Supabase, our database provider, on servers in the United States. Resend sends our password reset emails, which never mention your health or your entries.</p>
+      <p>Our safeguards are designed in accordance with applicable law, including Massachusetts data security regulations (201 CMR 17.00). No method of transmission or storage is completely secure.</p>
+    </section>
+    <section id="what-proof-is-not">
+      <h2>What proof. Is Not</h2>
+      <p>proof. is a wellness support tool designed to complement professional eating disorder treatment. It is not a medical device, clinical service, crisis line, or therapy platform. Using it does not create a clinical relationship between you and Proof Health Technologies LLC.</p>
+      <p>proof. is not currently a covered entity or business associate under HIPAA, and the app is not intended for storing medical records.</p>
+    </section>
+    <section id="our-commitments">
+      <h2>Our Commitments</h2>
+      <ul>
+        <li>We will never sell, rent, or share your personal data for marketing or advertising.</li>
+        <li>We will never collect calorie counts, body weights, or body measurements.</li>
+        <li>proof. has no advertising.</li>
+        <li>proof. will remain free for patients. This is a permanent commitment, not a launch offer.</li>
+        <li>You can delete your account at any time in Settings → My Account, which permanently removes your account and entries from our servers.</li>
+        <li>If a security incident affects your information, we will notify you as the law requires.</li>
+      </ul>
+    </section>
+    <section id="questions">
+      <h2>Questions</h2>
+      <p>For security questions or data requests, email <a href="mailto:support@proofrecoveryapp.com">support@proofrecoveryapp.com</a>. We respond within 48 hours. You can read the full details in our <a href="/privacy.html">Privacy Policy</a>.</p>
+      <p>If you're a clinician and want to hear what's coming, use our <a href="/?clinician=request">contact form</a>.</p>
+    </section>
+    <p class="tm">proof.® is a registered trademark of Celine Uhrich.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="clip"><svg class="w b" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 5 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#A5BBA9"/></svg><svg class="w c" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q300 5 600 60 T1200 60 T1800 60 T2400 60 V120 H0Z" fill="#21252D"/></svg></div>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Use</a>
+      <a href="/disclaimer.html">Medical Disclaimer</a>
+      <a href="/security.html">Security</a>
+      <a href="mailto:support@proofrecoveryapp.com">Contact</a>
+    </nav>
+    <span>© 2026 Proof Health Technologies LLC, Boston, MA</span>
+  </div>
 </footer>
 
 </body>
